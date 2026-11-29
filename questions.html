@@ -9,20 +9,23 @@
     <style>
         body{
             background-image: url("questions-background-image.png");
-            margin: 0;
+            margin-top: 50px;
             min-height: 100vh;
             background-size:cover;
             background-position: center;
             background-repeat: no-repeat;
             font-family: 'Arial', sans-serif;
             text-align: center;
+            overflow: hidden;
+
         }
 
         h1{
-            color:white;
-            font-size:40px;
+            color: white;
+            font-size:60px;
+            font-weight: bold;
             margin-top:150px;
-            text-shadow: 2px 2px 4px black;
+            text-shadow: 2px 2px 5px black;
 
         }
 
@@ -81,7 +84,7 @@
 </head>
 <body>
 
-<h1> Question </h1>
+<h1 id="questionNumber"> QUESTION</h1>
 
 <p id="questionText"></p>
 
@@ -116,6 +119,9 @@
             if (data.status === "OK"){
                 const questionText = data.questionText;
                 questionsTextElement.innerHTML = questionText;
+
+                const questionNumber = data.currentQuestionIndex + 1;
+                document.getElementById("questionNumber").textContent = "QUESTION " + questionNumber;
             }
             else {
                 alert(data.errorMessages)

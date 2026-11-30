@@ -5,6 +5,7 @@
     <title>Goose Chase Game</title>
       <script src = "Cookies.js" defer ></script>
       <link rel = "stylesheet" href = "cookiesButton.css">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <script>
       function getLocation(){
         if (navigator.geolocation) {
@@ -27,6 +28,7 @@
               display: block;
               width: 1000px;
               margin: 20px auto;
+              height:auto;
           }
 
 
@@ -88,19 +90,6 @@
               border: 2px solid #1DA1F2;
           }
 
-          @media (max-width: 600px) {
-              .social-widgets {
-                  bottom: 12px;
-                  right: 12px;
-                  gap: 8px;
-              }
-
-              .social-widgets a {
-                  padding: 10px 14px;
-                  font-size: 14px;
-              }
-          }
-
           .start-btn {
               background-color: #ff9100;
               color: white;
@@ -116,6 +105,35 @@
 
               background-color: #e68100;
           }
+
+          @media (max-width: 600px) {
+              .social-widgets {
+                  bottom: 12px;
+                  right: 12px;
+                  gap: 8px;
+              }
+
+              .social-widgets a {
+                  padding: 10px 14px;
+                  font-size: 14px;
+              }
+
+              #gameTitle {
+                  width: 95%;
+                  margin:15px auto;
+
+              }
+
+              .start-btn{
+                  font-size: 20px;
+                  padding: 14px 25px;
+                  border-width: 3px;
+
+              }
+
+          }
+
+
 
       </style>
   </head>

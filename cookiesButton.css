@@ -36,3 +36,30 @@
 }
 .consentButton{ background :#ff9100; color : white; border:2px solid #c75b00; }
 .rejectButton{ background : #f3dfc0; color : #542b12;border:2px solid #c9a77d;}
+
+@media (max-width:600px){
+
+    #consentBox{
+        width:85%;
+        left: 5%;
+        bottom:10px;
+        padding:8px;
+    }
+
+    #consentHeader{
+
+        font-size: 20px;
+    }
+
+    #consentBox p{
+        font-size:14px;
+    }
+
+    .consentButton, .rejectButton{
+        padding:10px 12px;
+        font-size: 14px;
+    }
+
+
+
+}

@@ -107,7 +107,46 @@
 
               background-color: #e68100;
           }
-
+          .team-members{
+              position: fixed;
+              bottom: 20px;
+              left: 20px;
+              color: white;
+              font-size: 14px;
+              font-weight: bold;
+              text-shadow: 2px 2px 4px black;
+              background-color: #8b552d;
+              border: 3px solid #d6d4d6;
+              border-radius: 12px;
+              padding: 10px 15px;
+              z-index: 1000;
+          }
+          .team-members p {
+              margin: 5px 0;
+          }
+          .notes-btn, .test-btn{
+              position: fixed;
+              bottom: 20px;
+              left: 50%;
+              transform: translateX(-50%);
+              background-color: #8b552d;
+              color: white;
+              border: 3px solid #d6a96c;
+              border-radius: 12px;
+              padding: 12px 20px;
+              font-size: 16px;
+              font-weight: bold;
+              text-decoration: none;
+          }
+          .notes-btn{
+              bottom: 75px;
+          }
+          .test-btn{
+              bottom: 20px;
+          }
+          .notes-btn:hover, .test-btn:hover {
+              background-color: #6f4225;
+          }
           @media (max-width: 600px) {
 
 
@@ -190,6 +229,13 @@
   </head>
 
   <body>
+    <a href="Notes.html" class="notes-btn">
+        NOTES
+    </a>
+
+    <a href="test.html" class="test-btn">
+        TESTING PAGE
+    </a>
     <img src="goosechase-title.png" id="gameTitle" alt="Goose Chase Game">
 
      <div class="social-widgets">
@@ -239,6 +285,15 @@
 
   </div>
 
-
+  <div class="team-members">
+      <p>Created by: </p>
+      <p>Evgenios Theodorou</p>
+      <p>Alexandros Hadjidemetriou</p>
+      <p>George Psaltis</p>
+      <p>Denis Petkov</p>
+      <p>Markos Kontopoulos</p>
+      <p>Michalis Zouvanis</p>
+      <p>Stelios Stylianou</p>
+  </div>
   </body>
 </html>

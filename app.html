@@ -44,6 +44,33 @@
         background-color:#e68100;
     }
 
+    .rules {
+       position:relative;
+        width:650px;
+        margin:45px auto 20px;
+        background-color:#8b552d;
+        color:white;
+        border:3px solid white;
+        border-radius:15px;
+        padding:15px 20px;
+        text-align:center;
+        box-sizing: border-box;
+    }
+
+    .rules h2{
+        font-size: 30px;
+        font-weight:bold;
+        text-shadow: 2px 2px 4px #542b12;
+        margin:5px;
+    }
+
+    .rules p{
+        font-size:20px;
+        line-height:1.5;
+        text-shadow:2px 2px 4px #542b12 ;
+
+    }
+
 
     @media (max-width: 600px){
         body{
@@ -57,6 +84,24 @@
                 width: 100%;
                 margin:0px auto;
             }
+
+        .rules{
+            width:85%;
+            bottom:10px;
+            left:42.5%;
+            transform: translateX(-50%);
+            padding: 8px;
+        }
+        .rules p{
+
+            font-size:15px;
+            line-height:1.5;
+        }
+
+        .rules h2{
+
+            font-size:24px;
+        }
 
         }
 
@@ -88,5 +133,22 @@
             }
         })
 </script>
+
+<div class="rules">
+    <h2>GAME RULES</h2>
+    <p>
+        1.Pick the treasure hunt that you want to play.<br>
+        2.Enter your name.<br>
+        3.Answer the questions.<br>
+        4.You must answer correctly to move to the next question.<br>
+        5.Each correct answer gives you 10 points.<br>
+        6.Each wrong answer costs you 3 points.<br>
+        7.Each skipped question costs you 5 points.<br>
+    </p>
+
+
+
+</div>
+
 </body>
 </html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Score Testing</title>
+</head>
+<body>
+<p><a href="UnitTesting.html">Back to Unit Testing</a></p>
+<h1>Score Testing</h1>
+<h2>Manual testing</h2>
+<input id="score" placeholder="Enter a score"/>
+<label><input type="checkbox" id="completed"/>completed</label>
+<label><input type="checkbox" id="finished"/>finished</label>
+<label><input type="checkbox" id="error"/>error</label>
+<input type="button" value="test" onclick="testManual()"/>
+<p>You requested <span id="requested">X</span> and got <span id="received"></span></p>
+<p>Test result: <span id="testResults">Pending</span></p>
+<hr/>
+<h2>Automated testing</h2>
+<input type="button" value="Run auto tests" onclick="testAuto()"/>
+<table id="test-results-table" border="1">
+    <tr>
+        <th>Input</th>
+        <th>Expected</th>
+        <th>Computed/Actual</th>
+        <th>Passed</th>
+    </tr>
+</table>
+
+<script>
+    let testPairs = [
+        {query:"score=42", label: "score=42",expected:"score=42, completed=false,finished=false"},
+        {query:"score=0", label: "score=0",expected:"score=0, completed=false, finished=false"},
+        {query:"score=-1001", label: "score=-1001",expected:"score=-1000, completed=false, finished=false"},
+        {query:"score=1001", label: "score=1001",expected:"score=1000, completed=false, finished=false"},
+        {query:"score=Hello", label: "score=Hello",expected:"score=42, completed=false, finished=false"},
+        {query:"", label: "score omitted",expected:"score=42, completed=false, finished=false"},
+        {query:"score=10&completed", label: "score=10 and completed",expected:"score=10, completed=true, finished=false"},
+        {query:"finished", label: "finished",expected:"score=42, completed=false, finished=false"},
+        {query:"error", label: "error",expected:"ERROR: Unknown session. The specified session id could not be found."}
+    ];
+    function expectedScore(raw){
+        let value = Number(raw);
+
+        if(raw.trim() === ""||Number.isNaN(value)) return 42;
+        if (value < - 1000) return -1000;
+        if (value > 1000) return 1000;
+
+        return value;
+    }
+    function summarise(data){
+        if (data.status !== "OK") return "ERROR: " + data.errorMessages;
+        return "score=" + data.score + ", completed=" + data.completed + ", finished=" + data.finished;
+    }
+    async function testManual(){
+        let score = document.getElementById("score").value;
+        let completed = document.getElementById("completed").checked;
+        let finished = document.getElementById("finished").checked;
+        let error = document.getElementById("error").checked;
+
+        let query = "" ;
+
+        if (score.trim() !== ""){
+            query = "score=" + encodeURIComponent(score);
+        }
+        if(completed) query += "&completed";
+        if(finished) query += "&finished";
+        if(error) query += "&error=";
+
+        let url = "https://codecyprus.org/th/test-api/score" + (query ? "?" + query : "");
+        let response = await fetch(url);
+        let data = await response.json();
+        let actual = summarise(data);
+        document.getElementById("requested").innerHTML = score;
+        document.getElementById("received").innerHTML = actual;
+
+        let success = error
+            ? data.status === "ERROR"
+            : data.status === "OK" &&
+              data.score === expectedScore(score) &&
+              data.completed === completed &&
+              data.finished === finished;
+        document.getElementById("testResults").innerHTML = success ? "✅" : "❌";
+    }
+    async function testAuto(){
+        const table = document.getElementById("test-results-table");
+        table.innerHTML =
+            "<tr><th>Input</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>";
+
+        for (let i = 0; i < testPairs.length; i++) {
+            let pair = testPairs[i];
+            let url = "https://codecyprus.org/th/test-api/score" + (pair.query ? "?" + pair.query : "");
+            let response = await fetch(url);
+            let data = await response.json();
+            let computed = summarise(data);
+            let success = computed === pair.expected;
+            table.innerHTML +=
+                "<tr>"+
+                "<td>"+pair.label+"</td>"+
+                "<td>"+pair.expected+"</td>"+
+                "<td>"+computed+"</td>"+
+                "<td><img source='"+(success ? "correct.png" : "wrong.png")+"' width='100' height='100'></td>"+
+                "</tr>"
+        }
+    }
+</script>
+</body>
+</html>

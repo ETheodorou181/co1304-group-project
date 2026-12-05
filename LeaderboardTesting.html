@@ -5,7 +5,9 @@
     <title>Leaderboard testing</title>
 </head>
 <body>
+<p><a href="UnitTesting.html">Back to Unit Testing</a></p>
 <h1>Leaderboard test</h1>
+<p>Calls <code>https://codecyprus.org/th/test-api/leaderboard</code>. A missing, negative, or non-numeric size returns the default of 42 players. Zero is valid and returns an empty leaderboard.</p>
 
 <h2>Manual testing</h2>
 
@@ -40,9 +42,9 @@
         {size: 5, expected:5},
         {size: 0, expected:0},
         {size: 42, expected:42},
-        {size: -1, expected:-1},
-        {size: "Hello", expected:0},
-        {size: undefined, expected:0}
+        {size: -1, expected:42},
+        {size: "Hello", expected:42},
+        {size: undefined, expected:42}
     ];
 
     async function testManual() {
@@ -72,15 +74,20 @@
             });
     }
     async function testAuto() {
-        document.getElementById("test-results-table").innerHTML = "";
+        const table = document.getElementById("test-results-table");
+        table.innerHTML =
+            "<tr>" +
+            "<th>Input (size)</th>" +
+            "<th>Expected</th>" +
+            "<th>Computed/Actual</th>" +
+            "<th>Passed</th>" +
+            "</tr>";
 
-        let html = "";
-
-        for (i in testPairs) {
+        for (let i = 0; i < testPairs.length; i++) {
             let pair = testPairs[i];
             let computed = await testLeaderboard(pair.size);
             let success = computed === pair.expected;
-            html +=
+            table.innerHTML +=
                 "<tr>\n" +
                 "   <td width='150' align='center'>"+ pair.size + "</td>" +
                 "   <td width='150' align='center'>"+ pair.expected+"</td>" +
@@ -88,8 +95,7 @@
                 "   <td><img src='"+(success?'correct.png':'wrong.png') +
                 "'width='100' height='100'></td></tr>";
         }
-            document.getElementById("test-results-table").innerHTML += html;
-        }
+    }
 
 
         async function testLeaderboard(size) {

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Answer testing</title>
+</head>
+<body>
+<p><a href="UnitTesting.html">Back to unit testing</a></p>
+<h1>Answer test</h1>
+
+<h2>Manual testing</h2>
+<select id="answerCase">
+    <option value="">Wrong answer</option>
+    <option value="correct">Correct answer</option>
+    <option value="completed">Wrong, hunt completed</option>
+    <option value="correct&completed">Correct, hunt completed</option>
+    <option value="expired">Session expired</option>
+</select>
+<input type="button" value="Run auto test" onclick="testManual()"/>
+<p>Result: <span id="detailResult">Pending</span></p>
+<p>Test result: <span id="testResults">Pending</span></p>
+
+<hr/>
+<h2>Automated testing</h2>
+<input type="button" value="Run automated test" onclick="testAuto()"/>
+<table id="test-results-table" border="1">
+    <tr>
+        <th>Input</th>
+        <th>Expected</th>
+        <th>Computed/Actual</th>
+        <th>Passed</th>
+    </tr>
+</table>
+
+<script>
+    let testPairs = [
+        {query:"",label:"(none - wrong answer)",expected: "correct=false, completed=false, scoreAdjustment=-3"},
+        {query:"correct",label:"correct",expected: "correct=true, completed=false, scoreAdjustment=10"},
+        {query:"completed",label:"completed",expected: "correct=false, completed=true, scoreAdjustment=-3"},
+        {query:"correct&completed",label:"correct and completed",expected: "correct=true, completed=true, scoreAdjustment=10"},
+        {query:"expired",label:"expired",expected: "ERROR: Finished session. The specified session has expired"}
+    ];
+    function summarise(data){
+        if(data.status !== "OK") return "ERROR: " + data.errorMessage;
+
+        return "correct=" + data.correct+
+               ", completed=" + data.completed+
+               ", scoreAdjustment=" + data.scoreAdjustment;
+    }
+    async function testManual(){
+        let query = document.getElementById("answerCase").value;
+        let actual = await testAnswer(query);
+        let expected = "";
+
+        for (let i=0; i<testPairs.length; i++) {
+            if (testPairs[i].query === query) {
+                expected = testPairs[i].expected;
+            }
+        }
+        document.getElementById("detailResult").innerHTML = actual;
+        document.getElementById("testResults").innerHTML = actual === expected ? "✅" : "❌";
+    }
+    async function testAuto(){
+        const table = document.getElementById("test-results-table");
+        table.innerHTML =
+        "<tr><th>Input</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>";
+
+        for(let i=0; i<testPairs.length; i++){
+            let pair = testPairs[i];
+            let computed = await testAnswer(pair.query);
+            let success = computed === pair.expected;
+            table.innerHTML +=
+                "<tr>"+
+                "<td>"+pair.label+"</td>"+
+                "<td>"+pair.expected+"</td>"+
+                "<td>"+computed+"</td>"+
+                "<td><img src='"+(success ? "correct.png" : "wrong.png")+"'width='100'height='100'></td>"+
+                "</tr>"
+        }
+    }
+    async function testAnswer(query){
+        let url = "https://codecyprus.org/th/test-api/answer" + (query? "?" + query : "");
+        let response = await fetch(url);
+        let data = await response.json();
+        return summarise(data);
+    }
+</script>
+</body>
+</html>

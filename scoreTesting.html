@@ -29,15 +29,15 @@
 
 <script>
     let testPairs = [
-        {query:"score=42", label: "score=42",expected:"score=42, completed=false,finished=false"},
-        {query:"score=0", label: "score=0",expected:"score=0, completed=false, finished=false"},
-        {query:"score=-1001", label: "score=-1001",expected:"score=-1000, completed=false, finished=false"},
-        {query:"score=1001", label: "score=1001",expected:"score=1000, completed=false, finished=false"},
-        {query:"score=Hello", label: "score=Hello",expected:"score=42, completed=false, finished=false"},
-        {query:"", label: "score omitted",expected:"score=42, completed=false, finished=false"},
-        {query:"score=10&completed", label: "score=10 and completed",expected:"score=10, completed=true, finished=false"},
-        {query:"finished", label: "finished",expected:"score=42, completed=false, finished=false"},
-        {query:"error", label: "error",expected:"ERROR: Unknown session. The specified session id could not be found."}
+        {query:"score=42", label: "score=42", expected:"score=42, completed=false, finished=false"},
+        {query:"score=0", label: "score=0", expected:"score=0, completed=false, finished=false"},
+        {query:"score=-1001", label: "score=-1001", expected:"score=-1000, completed=false, finished=false"},
+        {query:"score=1001", label: "score=1001", expected:"score=1000, completed=false, finished=false"},
+        {query:"score=Hello", label: "score=Hello", expected:"score=42, completed=false, finished=false"},
+        {query:"", label: "score omitted", expected:"score=42, completed=false, finished=false"},
+        {query:"score=10&completed", label: "score=10 and completed", expected:"score=10, completed=true, finished=false"},
+        {query:"finished", label: "finished", expected:"score=42, completed=false, finished=true"},
+        {query:"error", label: "error", expected:"ERROR: Unknown session. The specified session ID could not be found."}
     ];
     function expectedScore(raw){
         let value = Number(raw);
@@ -77,9 +77,9 @@
         let success = error
             ? data.status === "ERROR"
             : data.status === "OK" &&
-              data.score === expectedScore(score) &&
-              data.completed === completed &&
-              data.finished === finished;
+            data.score === expectedScore(score) &&
+            data.completed === completed &&
+            data.finished === finished;
         document.getElementById("testResults").innerHTML = success ? "✅" : "❌";
     }
     async function testAuto(){
@@ -99,7 +99,7 @@
                 "<td>"+pair.label+"</td>"+
                 "<td>"+pair.expected+"</td>"+
                 "<td>"+computed+"</td>"+
-                "<td><img source='"+(success ? "correct.png" : "wrong.png")+"' width='100' height='100'></td>"+
+                "<td align='center'>" + (success ? "✅" : "❌") + "</td>"+
                 "</tr>"
         }
     }

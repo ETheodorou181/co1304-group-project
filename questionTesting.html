@@ -43,21 +43,23 @@
         {query: "question-type=MCQ", expected:"MCQ, completed=false, canBeSkipped=false, requiresLocation=false"},
         {query: "question-type=TEXT", expected:"TEXT, completed=false, canBeSkipped=false, requiresLocation=false"},
         {query: "completed", expected:"completed=true"},
-        {query: "canBeSkipped", expected:"canBeSkipped=true"},
-        {query: "requiresLocation", expected:"requiresLocation=true"},
-        {query: "question-type=MCQ&can-be-skipped&require-location", expected:"MCQ, completed=false, canBeSkipped=true, requiresLocation=true"}
+        {query: "can-be-skipped", expected:"canBeSkipped=true"},
+        {query: "requires-location", expected:"requiresLocation=true"},
+        {query: "question-type=MCQ&can-be-skipped&requires-location", expected:"MCQ, completed=false, canBeSkipped=true, requiresLocation=true"}
     ];
 
     function summarise(data,query) {
         if (query === "completed")return "completed=" + data.completed;
-        if (query === "canBeSkipped")return "canBeSkipped=" + data.canBeSkipped;
-        if (query === "requiresLocation")return "requiresLocation=" + data.requiresLocation;
-        return data.questionType + ",completed=" + data.completed
-        +",canBeSkipped=" + data.canBeSkipped + ",requiresLocation=" + data.requiresLocation;
+        if (query === "can-be-skipped")return "canBeSkipped=" + data.canBeSkipped;
+        if (query === "requires-location")return "requiresLocation=" + data.requiresLocation;
+
+        return data.questionType + ", completed=" + data.completed
+            + ", canBeSkipped=" + data.canBeSkipped
+            + ", requiresLocation=" + data.requiresLocation;
     }
 
     async function testManual() {
-        let query = "question-type" + document.getElementById("questionType").value;
+        let query = "question-type=" + document.getElementById("questionType").value;
         if (document.getElementById("completed").checked) query+= "&completed";
         if (document.getElementById("canBeSkipped").checked) query+= "&can-be-skipped";
         if (document.getElementById("requiresLocation").checked) query+= "&requires-location";
@@ -73,20 +75,24 @@
     }
 
     async function testAuto() {
-        const table = document.createElement("test-results-table");
+        const table = document.getElementById("test-results-table");
+
         table.innerHTML =
             "<tr><th>Input</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>";
 
         for (let i=0; i<testPairs.length; i++) {
             let pair=testPairs[i];
+
             let data=await fetchQuestion(pair.query);
             let computed = summarise(data, pair.query);
             let success = computed === pair.expected;
+
             table.innerHTML +=
                 "<tr>"+
                 "<td>" + pair.query + "</td>"+
+                "<td>" + pair.expected + "</td>"+
                 "<td>" + computed + "</td>"+
-                "<td><img src='"+(success ? "correct.png":"wrong-png") +"' width='100' height='100'></td>"+
+                "<td>" + (success ? "✅":"❌") + "</td>"+
                 "</tr>";
         }
     }

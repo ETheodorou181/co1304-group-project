@@ -41,7 +41,7 @@
         {query:"expired",label:"expired",expected: "ERROR: Finished session. The specified session has expired"}
     ];
     function summarise(data){
-        if(data.status !== "OK") return "ERROR: " + data.errorMessage;
+        if(data.status !== "OK") return "ERROR: " + data.errorMessage.join(" | ");
 
         return "correct=" + data.correct+
                ", completed=" + data.completed+

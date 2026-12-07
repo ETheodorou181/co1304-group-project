@@ -151,7 +151,7 @@
           .team-members p {
               margin: 5px 0;
           }
-          .notes-btn, .test-btn{
+          .notes-btn, .test-btn, .reference-btn{
               position: fixed;
               right: 25px;
               width: 170px;
@@ -167,12 +167,18 @@
               box-sizing: border-box;
           }
           .notes-btn{
-              bottom: 85px;
+              bottom: 140px;
           }
           .test-btn{
-              bottom: 25px;
+              bottom: 20px;
           }
-          .notes-btn:hover, .test-btn:hover {
+
+          .reference-btn{
+              bottom: 80px;
+
+
+          }
+          .notes-btn:hover, .test-btn:hover,.reference-btn:hover {
               background-color: #6f4225;
           }
 
@@ -287,7 +293,7 @@
                   gap:5px;
               }
 
-              .notes-btn, .test-btn{
+              .notes-btn, .test-btn , .reference-btn{
                   left:auto;
                   right:10px;
                   transform: none;
@@ -300,11 +306,15 @@
               }
 
               .notes-btn{
-                  bottom: 65px;
+                  bottom: 60px;
               }
 
               .test-btn{
                   bottom: 10px;
+              }
+
+              .reference-btn{
+                  bottom: 110px;
               }
 
               .team-members{
@@ -358,6 +368,10 @@
 
     <a href="test.html" class="test-btn">
         TESTING PAGE
+    </a>
+
+    <a href="references.html" class="reference-btn">
+        REFERENCES
     </a>
     <img src="goosechase-title.png" id="gameTitle" alt="Goose Chase Game">
 

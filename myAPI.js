@@ -7,13 +7,20 @@ fetch("https://codecyprus.org/th/api/list")
 
         const treasureHuntsArray = jsonObject.treasureHunts;
 
+
+
+
+
         for(let i = 0; i < treasureHuntsArray.length; i++) {
 
             let listItem = document.createElement("li");
             listItem.innerHTML = treasureHuntsArray[i].name;
 
             challengeList.appendChild(listItem);
+
         }
+
+
 
     });
 

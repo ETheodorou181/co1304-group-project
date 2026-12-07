@@ -13,7 +13,7 @@
 <h2>Manual testing</h2>
 <input id="player" placeholder="Player value, or leave blank" />
 <input type="button" value="Start Testing" onclick="testManual()" />
-<p>Result:<span id="detailedResult">Pending</span></p>
+<p>Result:<span id="detailResult">Pending</span></p>
 <p>Test result: <span id="testResults">Pending</span></p>
 
 <hr/>
@@ -31,19 +31,19 @@
 <script>
     let testPairs = [
         {player: "", expected: "OK"},
-        {player: "INACTIVE", expected: "The specified treasure hunt it not active right now."},
-        {player: "EMPTY", expected: "The specified treasure hunt it empty."},
-        {player: "PLAYER", expected: "The specified player name: Homer, is already in use(try using a different one)"},
+        {player: "INACTIVE", expected: "The specified treasure hunt is not active right now."},
+        {player: "EMPTY", expected: "The specified treasure hunt is empty (i.e. contains no questions)."},
+        {player: "PLAYER", expected: "The specified playerName: Homer, is already in use (try a different one)."},
         {player: "APP", expected:"Missing or empty parameter: app"},
-        {player: "UNKNOWN", expected: "Could not find a treasure hunt for the specific if: 123"},
-        {player: "MISSING_PARAMETER", expected:"Missing or empty parameter: player | Missing or empty parameter: app | Missing or empty parameter: treasure-hunt0id"},
+        {player: "UNKNOWN", expected: "Could not find a treasure hunt for the specified id: 123"},
+        {player: "MISSING_PARAMETER", expected:"Missing or empty parameter: player | Missing or empty parameter: app | Missing or empty parameter: treasure-hunt-id"},
     ];
     async function testManual() {
         let player = document.getElementById("player").value.trim();
         let actual = await testStart(player);
         let expected = null;
         for (let i = 0; i < testPairs.length; i++) {
-            if (testPairs[i].player === player) expected = testPairs[i];
+            if (testPairs[i].player === player) expected = testPairs[i].expected;
         }
         document.getElementById("detailResult").innerHTML = actual;
         document.getElementById("testResults").innerHTML = (
@@ -52,7 +52,7 @@
     async function testAuto() {
         const table = document.getElementById("test-results-table");
         table.innerHTML =
-            "<tr><th>Input (player)</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th>" ;
+            "<tr><th>Input (player)</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>" ;
         for (let i = 0; i < testPairs.length; i++) {
             let pair = testPairs[i];
             let computed = await testStart(pair.player);
@@ -63,17 +63,20 @@
                 "<td align='center'>"+show+"</td>" +
                 "<td>" + pair.expected + "</td>" +
                 "<td>" + computed + "</td>" +
-                "<td><img src'"+(success ? "correct.png" : "wrong.png")+"'width='100' height='100'></td>"+
+                "<td>" + (success ? "✅" : "❌") + "</td>" +
                 "</tr>"
         }
     }
     async function testStart(player) {
         let url = "https://codecyprus.org/th/test-api/start";
+
         if (player !== "") url += "?player=" + encodeURIComponent(player);
 
         let response = await fetch(url);
         let data = await response.json();
+
         if (data.status === "OK" && data.session) return "OK";
+
         return data.errorMessages.join(" | ");
     }
 </script>

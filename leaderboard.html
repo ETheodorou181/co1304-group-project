@@ -4,8 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leaderboard</title>
+
+    <!--Connects the Cookies.js file-->
     <script src="Cookies.js" ></script>
     <style>
+
+        /*Styles the background of the leaderboard page*/
         body{
             background-image:url("leaderboard-image.png");
             margin:0;
@@ -15,6 +19,7 @@
             font-family:Arial;
         }
 
+        /*Styles the leaderboard heading*/
         h1{
             text-align:center;
             color:#fff2c2;
@@ -23,7 +28,7 @@
             margin-top:40px;
         }
 
-
+        /*Styles the leaderboard*/
         #leaderboard{
 
             width:400px;
@@ -39,7 +44,7 @@
         }
 
 
-
+        /*Styles the page for mobile phones*/
         @media (max-width: 600px) {
             body {
                 background-image: url("leaderboard-image-mobile.png");
@@ -63,35 +68,54 @@
 
 <body>
 
+<!--Displays the leaderboard heading-->
 <h1>LEADERBOARD</h1>
 
+<!--Displays the players and their current scores-->
 <ol id="leaderboard">
 
 </ol>
 
 <script>
 
+    //Gets the leaderboard list from the HTML
     const leaderboardElement = document.getElementById('leaderboard');
 
+    //Gets the session ID from the page URL
     const params = new URLSearchParams(window.location.search);
+
+    //Checks if the session ID was provided
     if (!params.has('sessionID')) {
         alert("Cannot get question without a session ID.");
         location.href="app.html";
     }
 
+    //Gets the session ID from the URL
     const sessionID = params.get('sessionID');
+
+    //Creates the URL to get the leaderboard information
     const LEADERBOARD_URL = `https://codecyprus.org/th/api/leaderboard?session=${sessionID}&sorted&limit=10`;
 
+    //Sends request to get the leaderboard
     fetch(LEADERBOARD_URL)
     .then(response => response.json())
     .then(data => {
+
+        //Checks if the request was successful
         if (data.status === "OK") {
+
+            //Gets leaderboard information
             const leaderboard = data.leaderboard;
+
+            //Goes through all players in the leaderboard
             for (let i = 0; i < leaderboard.length; i++) {
+
+                //Displays each players name and score
                 leaderboardElement.innerHTML += `<li>${leaderboard[i].player} - ${leaderboard[i].score}</li>`
             }
         }
         else {
+            //Displays an error message if the request failed
             alert(data.errorMessages);
         }
     })

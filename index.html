@@ -7,6 +7,8 @@
       <link rel = "stylesheet" href = "cookiesButton.css">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <script>
+      //Function that checks if browser supports geolocation
+      //and gets the user's location.
       function getLocation(){
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(showPosition);
@@ -16,6 +18,7 @@
         }
 
       }
+      //Function that displays the user's latitude and longitude
       function showPosition(position){
           alert("Latitude: " + position.coords.latitude + ", Longitude" + position.coords.longitude);
           position.coords.latitude
@@ -24,6 +27,8 @@
       getLocation();
       </script>
       <style>
+
+          /*Styles the game title image*/
           #gameTitle {
               display: block;
               width: 700px;
@@ -33,6 +38,7 @@
           }
 
 
+          /*Sets the background image and general page styling*/
           body {
               overflow: hidden;
               margin: 0;
@@ -46,7 +52,7 @@
               color: white;
           }
 
-
+          /*Positions and styles social media section*/
           .social-widgets {
               position: fixed;
               bottom: 20px;
@@ -61,6 +67,7 @@
               transform: translateX(-50%);
           }
 
+          /*Styles the social media links*/
           .social-widgets a {
               display: inline-flex;
               align-items: center;
@@ -117,6 +124,7 @@
               border: 2px solid #1DA1F2;
           }
 
+          /*Styles the PLAY GAME button*/
           .start-btn {
               display:inline-block;
               background-color: #ff9100;
@@ -130,10 +138,13 @@
               text-decoration: none;
           }
 
+          /*Adds a hover effect to the PLAY GAME button*/
           .start-btn:hover {
 
               background-color: #e68100;
           }
+
+          /*Displays the names of the team members*/
           .team-members{
               position: fixed;
               bottom: 20px;
@@ -151,6 +162,8 @@
           .team-members p {
               margin: 5px 0;
           }
+
+          /*Styles the NOTES, TESTING and REFERENCES buttons*/
           .notes-btn, .test-btn, .reference-btn{
               position: fixed;
               right: 25px;
@@ -182,6 +195,7 @@
               background-color: #6f4225;
           }
 
+          /*Styles the About the Game box*/
           .project-scope{
               background: #8b552d;
               border: 3px solid #d6a96c;
@@ -207,10 +221,8 @@
 
           }
 
-
-
+          /*Adjusts the page layout for mobile devices*/
           @media (max-width: 600px) {
-
 
               body{
                   background-image: url("landing-page-mobile.png");
@@ -362,6 +374,8 @@
   </head>
 
   <body>
+
+  <!--Navigation buttons-->
     <a href="Notes.html" class="notes-btn">
        TEAM NOTES
     </a>
@@ -373,8 +387,12 @@
     <a href="references.html" class="reference-btn">
         REFERENCES
     </a>
+
+  <!--Goose Chase Game title-->
     <img src="goosechase-title.png" id="gameTitle" alt="Goose Chase Game">
 
+
+  <!--Social media links-->
      <div class="social-widgets">
 
          <p>Follow us on:</p>
@@ -391,11 +409,13 @@
          </div>
      </div>
 
+  <!--Main button-->
     <div style="text-align: center; margin-top: 20px;">
         <a class="start-btn" href="app.html">PLAY GAME</a>
     </div>
 
 
+  <!--Short description of the game-->
     <div class="project-scope">
         <h2>ABOUT THE GAME</h2>
         <p>Goose Chase is a treasure hunt game where players answer questions,
@@ -416,6 +436,7 @@
   gtag('config', 'G-D9MTCK04VC');
   </script>
 
+  <!--Cookies consent box-->
   <div id = "consentBox">
       <header id = "consentHeader">
           WE USE COOKIES!🍪
@@ -434,6 +455,7 @@
 
   </div>
 
+  <!--Names of the team members-->
   <div class="team-members">
       <p>Created by: </p>
       <p>Evgenios Theodorou</p>

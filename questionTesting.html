@@ -9,6 +9,8 @@
 <h1>Question testing</h1>
 
 <h2>Manual Testing</h2>
+
+<!--Select the question type and the options that need to be tested-->
 <select id="questionType">
     <option>BOOLEAN</option>
     <option>INTEGER</option>
@@ -26,6 +28,8 @@
 <hr/>
 <h2>Automated testing</h2>
 <input type="button" value="Run auto tests" onclick="testAuto()">
+
+<!--Shows the input, expected results, actual results and whether the test passed-->
 <table id="test-results-table" border="1">
     <tr>
         <th>Input</th>
@@ -36,6 +40,7 @@
 </table>
 
 <script>
+    //Stores the different question types and options used in the tests
     let testPairs = [
         {query: "question-type=BOOLEAN", expected:"BOOLEAN, completed=false, canBeSkipped=false, requiresLocation=false"},
         {query: "question-type=INTEGER", expected:"INTEGER, completed=false, canBeSkipped=false, requiresLocation=false"},
@@ -48,6 +53,7 @@
         {query: "question-type=MCQ&can-be-skipped&requires-location", expected:"MCQ, completed=false, canBeSkipped=true, requiresLocation=true"}
     ];
 
+    //Converts the API response into a readable format depending on the test
     function summarise(data,query) {
         if (query === "completed")return "completed=" + data.completed;
         if (query === "can-be-skipped")return "canBeSkipped=" + data.canBeSkipped;
@@ -58,35 +64,49 @@
             + ", requiresLocation=" + data.requiresLocation;
     }
 
+    //Runs a test using the question type and options selected by the user
     async function testManual() {
         let query = "question-type=" + document.getElementById("questionType").value;
+
+        //Adds the selected options to the API request
         if (document.getElementById("completed").checked) query+= "&completed";
         if (document.getElementById("canBeSkipped").checked) query+= "&can-be-skipped";
         if (document.getElementById("requiresLocation").checked) query+= "&requires-location";
 
         let data = await fetchQuestion(query);
+
+        //Gets the actual value returned by the API
         let actual= data.questionType + ", completed=" + data.completed
         +", canBeSkipped=" + data.canBeSkipped+ ", requiresLocation=" + data.requiresLocation;
+
+        //Creates the expected result using the selected question type and checkboxes
         let expected=document.getElementById("questionType").value+", completed="+document.getElementById("completed").checked
         +", canBeSkipped=" + document.getElementById("canBeSkipped").checked+", requiresLocation=" + document.getElementById("requiresLocation").checked;
 
+        //Creates the result and checks if it matches the expected values
         document.getElementById("detailResult").innerHTML = actual;
         document.getElementById("testResults").innerHTML = actual === expected ? "✅" : "❌";
     }
 
+    //Runs all the test cases and displays their results in the table
     async function testAuto() {
         const table = document.getElementById("test-results-table");
 
+        //Clears the old test results and adds the table headings again
         table.innerHTML =
             "<tr><th>Input</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>";
 
+        //Goes through each test case in the array
         for (let i=0; i<testPairs.length; i++) {
             let pair=testPairs[i];
 
             let data=await fetchQuestion(pair.query);
             let computed = summarise(data, pair.query);
+
+            //Checks if the API response matches the expected results
             let success = computed === pair.expected;
 
+            //Adds the input and both results to the table
             table.innerHTML +=
                 "<tr>"+
                 "<td>" + pair.query + "</td>"+
@@ -96,6 +116,7 @@
                 "</tr>";
         }
     }
+    //Sends a request to the API and returns the question info
     async function fetchQuestion(query) {
         let response = await fetch("https://codecyprus.org/th/test-api/question?" + query);
         return await response.json();

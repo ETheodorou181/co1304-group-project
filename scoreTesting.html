@@ -8,6 +8,8 @@
 <p><a href="UnitTesting.html">Back to Unit Testing</a></p>
 <h1>Score Testing</h1>
 <h2>Manual testing</h2>
+
+<!--Allows the user to enter a score and select different test conditions-->
 <input id="score" placeholder="Enter a score"/>
 <label><input type="checkbox" id="completed"/>completed</label>
 <label><input type="checkbox" id="finished"/>finished</label>
@@ -17,6 +19,8 @@
 <p>Test result: <span id="testResults">Pending</span></p>
 <hr/>
 <h2>Automated testing</h2>
+
+<!--Displays the input, expected result, actual result and whether the test passed-->
 <input type="button" value="Run auto tests" onclick="testAuto()"/>
 <table id="test-results-table" border="1">
     <tr>
@@ -28,6 +32,7 @@
 </table>
 
 <script>
+    //Stores the different score test cases and their expected results
     let testPairs = [
         {query:"score=42", label: "score=42", expected:"score=42, completed=false, finished=false"},
         {query:"score=0", label: "score=0", expected:"score=0, completed=false, finished=false"},
@@ -39,19 +44,28 @@
         {query:"finished", label: "finished", expected:"score=42, completed=false, finished=true"},
         {query:"error", label: "error", expected:"ERROR: Unknown session. The specified session ID could not be found."}
     ];
+
+    //Calculates the expected score based on the entered value
     function expectedScore(raw){
         let value = Number(raw);
 
+        //Uses 42 as the default score of the input is empty or isn't a number
         if(raw.trim() === ""||Number.isNaN(value)) return 42;
+
+        //Makes sure the score stays between 1000 and -1000
         if (value < - 1000) return -1000;
         if (value > 1000) return 1000;
 
         return value;
     }
+
+    //Converts the API table into readable format
     function summarise(data){
         if (data.status !== "OK") return "ERROR: " + data.errorMessages;
         return "score=" + data.score + ", completed=" + data.completed + ", finished=" + data.finished;
     }
+
+    //Runs a test using the score and options selected by the user
     async function testManual(){
         let score = document.getElementById("score").value;
         let completed = document.getElementById("completed").checked;
@@ -60,40 +74,58 @@
 
         let query = "" ;
 
+        //Adds the score to the request if the user entered a value
         if (score.trim() !== ""){
             query = "score=" + encodeURIComponent(score);
         }
+
+        //Adds the selected options to the request
         if(completed) query += "&completed";
         if(finished) query += "&finished";
         if(error) query += "&error=";
 
+        //Sends the request to the API and receives the response
         let url = "https://codecyprus.org/th/test-api/score" + (query ? "?" + query : "");
         let response = await fetch(url);
         let data = await response.json();
         let actual = summarise(data);
+
+        //Displays the requested score and the result returned by the API
         document.getElementById("requested").innerHTML = score;
         document.getElementById("received").innerHTML = actual;
 
+        //Checks if the result matches the expected score and selected options
         let success = error
             ? data.status === "ERROR"
             : data.status === "OK" &&
             data.score === expectedScore(score) &&
             data.completed === completed &&
             data.finished === finished;
+
+        //Displays a tick if the test passed ot a cross if the test failed
         document.getElementById("testResults").innerHTML = success ? "✅" : "❌";
     }
+
+    //Runs all the test cases automatically and returns their result
     async function testAuto(){
         const table = document.getElementById("test-results-table");
+
+        //Clears the previous result and adds the table headings again
         table.innerHTML =
             "<tr><th>Input</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>";
 
+        //Goes through each test case and sends a request to the API
         for (let i = 0; i < testPairs.length; i++) {
             let pair = testPairs[i];
             let url = "https://codecyprus.org/th/test-api/score" + (pair.query ? "?" + pair.query : "");
             let response = await fetch(url);
             let data = await response.json();
             let computed = summarise(data);
+
+            //Checks if the actual result matches the expected result
             let success = computed === pair.expected;
+
+            //Adds test results into the table
             table.innerHTML +=
                 "<tr>"+
                 "<td>"+pair.label+"</td>"+

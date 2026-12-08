@@ -9,6 +9,8 @@
 <h1>Answer test</h1>
 
 <h2>Manual testing</h2>
+
+<!--The user can select which situation they want to test.-->
 <select id="answerCase">
     <option value="">Wrong answer</option>
     <option value="correct">Correct answer</option>
@@ -23,6 +25,7 @@
 <hr/>
 <h2>Automated testing</h2>
 <input type="button" value="Run automated test" onclick="testAuto()"/>
+<!--This table is used to show the expected and actual result of each test-->
 <table id="test-results-table" border="1">
     <tr>
         <th>Input</th>
@@ -33,6 +36,7 @@
 </table>
 
 <script>
+    //stores different test cases and their expected results
     let testPairs = [
         {query:"",label:"(none - wrong answer)",expected: "correct=false, completed=false, scoreAdjustment=-3"},
         {query:"correct",label:"correct",expected: "correct=true, completed=false, scoreAdjustment=10"},
@@ -40,6 +44,8 @@
         {query:"correct&completed",label:"correct and completed",expected: "correct=true, completed=true, scoreAdjustment=10"},
         {query:"expired",label:"expired",expected: "ERROR: Finished session. The specified session has expired"}
     ];
+
+    //Converts the response from the server is converted into a readable result.
     function summarise(data){
         if(data.status !== "OK") return "ERROR: " + data.errorMessage.join(" | ");
 
@@ -47,28 +53,40 @@
                ", completed=" + data.completed+
                ", scoreAdjustment=" + data.scoreAdjustment;
     }
+
+    //Runs the test cases selected by the user.
     async function testManual(){
         let query = document.getElementById("answerCase").value;
         let actual = await testAnswer(query);
         let expected = "";
 
+        //Finds the expected result from the selected test case.
         for (let i=0; i<testPairs.length; i++) {
             if (testPairs[i].query === query) {
                 expected = testPairs[i].expected;
             }
         }
+
+        //Displays the actual result and compares it to the expected one.
         document.getElementById("detailResult").innerHTML = actual;
         document.getElementById("testResults").innerHTML = actual === expected ? "✅" : "❌";
     }
+    //Runs all the test cases and displays them into the table
     async function testAuto(){
         const table = document.getElementById("test-results-table");
+        //Clears the results and adds the table heading again.
         table.innerHTML =
         "<tr><th>Input</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>";
 
+        //Goes through each case one at a time.
         for(let i=0; i<testPairs.length; i++){
             let pair = testPairs[i];
             let computed = await testAnswer(pair.query);
+
+            //Checks if the actual result matches the expected one.
             let success = computed === pair.expected;
+
+            //Adds the results and a tick or a cross on the table.
             table.innerHTML +=
                 "<tr>"+
                 "<td>"+pair.label+"</td>"+
@@ -78,10 +96,12 @@
                 "</tr>"
         }
     }
+    //Sends a request to the API using the selected case.
     async function testAnswer(query){
         let url = "https://codecyprus.org/th/test-api/answer" + (query? "?" + query : "");
         let response = await fetch(url);
         let data = await response.json();
+        //Returns the response in a readable format.
         return summarise(data);
     }
 </script>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>List testing</title>
+</head>
+<body>
+<p><a href="UnitTesting.html">Back to Unit Testing</a></p>
+<h1>List test</h1>
+
+<h2>Manual testing</h2>
+
+<!--Allows the user to enter how many treasure hunts they want-->
+<input id="numberOfThs" placeholder="Enter number of treasure hunts"/>
+<input type="button" value="Test" onclick="testManual()" />
+<p>You requested <span id="requested">X</span> and got <span id="received"></span></p>
+<p>Test result: <span id="testResults">Pending</span></p>
+<ul id="huntItems"></ul>
+
+<hr/>
+<h2>Automated testing</h2>
+<input type="button" value="Run Auto Tests" onclick="testAuto()" />
+
+<!--Displays the input, expected results, actual results and whether the test test passed.-->
+<table id="test-results-table" border="1">
+    <tr>
+        <th>Input (number-of-ths)</th>
+        <th>Expected</th>
+        <th>Computed/Actual</th>
+        <th>Passed</th>
+    </tr>
+</table>
+
+<script>
+    //Contains the different inputs used for testing and their expected results.
+    let testPairs = [
+        {numberOfThs: 2, expected: 2},
+        {numberOfThs: 0, expected: 0},
+        {numberOfThs: 3, expected: 3},
+        {numberOfThs: 5, expected: 5},
+        {numberOfThs: -1, expected: 10},
+        {numberOfThs: "Hello", expected: 10},
+        {numberOfThs: undefined, expected: 10}
+    ];
+    //Runs a test using the number entered by the user.
+    async function testManual() {
+        let numberOfThs = document.getElementById("numberOfThs").value;
+        document.getElementById("requested").innerHTML = numberOfThs;
+        document.getElementById("huntItems").innerHTML = "";
+
+        let count = await testList(numberOfThs);
+        document.getElementById("received").innerHTML = count;
+        //Set the default expected result to 20 valid inputs.
+        let expected = 10;
+
+        //Checks if the entered value matches one of the test cases
+        for (let i = 0; i < testPairs.length; i++) {
+            if (String(testPairs[i].numberOfThs) === String(numberOfThs) ||
+                (testPairs[i].numberOfThs === undefined && numberOfThs ==="")) {
+                expected = testPairs[i].expected;
+                break;
+            }
+        }
+
+        //Compares the actual number of hunts to the expected number.
+        document.getElementById("testResults").innerHTML = count === expected ? "✅" : "❌";
+    }
+
+    //Runs all the test cases automatically and displays the result in the table
+    async function testAuto() {
+        const table = document.getElementById("test-results-table");
+        //Clears the previous results and adds the table headings again
+        table.innerHTML =
+            "<tr><th>Input (number-of-ths)</th><th>Expected</th><th>Computed/Actual</th><th>Passed</th></tr>";
+
+        //Goes through every test case in the array
+        for (let i = 0; i < testPairs.length; i++) {
+            let pair = testPairs[i];
+            let computed = await testList(pair.numberOfThs);
+
+            //Checks whether the returned number matches the expected one
+            let success = computed === pair.expected;
+
+            //Displays omitted when no number-of-ths value was provided
+            let shownInput = pair.numberOfThs === undefined ? "omitted" : pair.numberOfThs;
+
+            //Adds the test info and a tick or a cross to the table
+            table.innerHTML +=
+                "<tr>" +
+                "<td align='center'>" + shownInput + "</td>" +
+                "<td align='center'>" + pair.expected + "</td>" +
+                "<td align='center'>" + computed + "</td>" +
+                "<td><img src='" + (success ? "correct.png" : "wrong.png") + "' width='100' height='100'></td>" +
+                "</tr>";
+        }
+    }
+
+    //Sends a request to the API to get the list of available hunts
+    async function testList(numberOfThs) {
+        let url = "https://codecyprus.org/th/test-api/list";
+
+        //Adds the requested number to the URL if a value is entered
+        if (numberOfThs !== undefined && numberOfThs !== "") {
+            url += "?number-of-ths=" + encodeURIComponent(numberOfThs);
+        }
+        let response = await fetch(url,{ cache: "no-store" });
+        let data = await response.json();
+
+        //Returns the number of hunts received from the API
+        return data.treasureHunts.length;
+    }
+</script>
+</body>
+</html>

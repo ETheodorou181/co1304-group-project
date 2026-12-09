@@ -4,9 +4,12 @@
     <meta charset="UTF-8">
     <title>Question</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--Links the Cookies.js file to the page-->
     <script src = Cookies.js></script>
 
     <style>
+
+        /*Styles the general page and sets the background image*/
         body{
             background-image: url("questions-background-image.png");
             margin-top: 50px;
@@ -20,6 +23,7 @@
 
         }
 
+        /*Styles the number heading*/
         h1{
 
             background-color: #8b552d;
@@ -37,12 +41,14 @@
 
         }
 
+        /*Styles the paragraph on the page*/
         p{
             color:white;
             font-size:18px;
             text-shadow: 2px 2px 4px black;
         }
 
+        /*Styles the answer input field*/
         input[type="text"]{
             padding:10px;
             width:220px;
@@ -51,6 +57,7 @@
             border-radius:12px;
         }
 
+        /*Styles the buttons on the page*/
         input[type="button"], button{
 
             display:block;
@@ -69,10 +76,12 @@
 
         }
 
+        /*Adds hover effect on the buttons*/
         input[type="button"]:hover{
             background-color:#ff9100;
         }
 
+        /*Styles the box that displays the current question*/
         #questionText {
             background-color: #8b552d;
             color: white;
@@ -88,6 +97,7 @@
             text-shadow: 1px 1px 2px black;
         }
 
+        /*Styles the players current score*/
         #playerScore{
             background-color:#8b552d;
             color:white;
@@ -104,6 +114,7 @@
             }
 
 
+        /*Adjusts the page styling for mobile devices*/
         @media (max-width: 600px) {
             body {
                 background-image: url("questions-background-mobile.png");
@@ -155,60 +166,84 @@
 </head>
 <body>
 
+<!--Displays the current question number-->
 <h1 id="questionNumber"> QUESTION</h1>
 
+<!--Displays the players current points-->
 <p id="playerScore">Points: 0</p>
 
+<!--Displays the current question text-->
 <p id="questionText"></p>
 
+<!--Input field where the player types their answer-->
 <input type="text" id="answerText" placeholder="Enter your answer"/>
+
+<!--Button used to submit the answer-->
 <input type="button" value="Submit" onclick="submitAnswer()" />
 
+<!--Button used to skip current question-->
 <input type="button" value="Skip" onclick="skipQuestion()" />
 
+<!--Opens the QR reader page-->
 <button onclick="window.location.href='reader.html'">
     Open QR Reader
 </button>
 
 <script>
 
+    //Gets the HTML elements used for the question and answer
     const questionsTextElement = document.getElementById("questionText");
     const answerElement = document.getElementById("answerText");
 
+    //Gets the session ID from the URL or cookies
     const params = new URLSearchParams(window.location.search);
     const sessionID = params.get("sessionID") || getCookie("sessionID");
 
+    //Gets the players current score from the API
     function getScore() {
+        //Creates the URL used to request the players score
         const SCORE_URL = `https://codecyprus.org/th/api/score?session=${sessionID}`;
+
 
         fetch(SCORE_URL)
             .then(res => res.json())
             .then(data => {
+
+                //Displays the score if the request was successful
                 if (data.status === "OK") {
                     document.getElementById("playerScore").innerHTML = "Points: " + data.score;
                 }
             });
     }
 
+    //Checks if the session ID exists
     if(!sessionID){
         alert("Cant get question without a session ID")
         location.href = "app.html";
     }
 
+    //Gets the players score when the page loads
     getScore();
 
 
 
     //GET CURRENT QUESTION
+
+    //Creates the URL to get the current question
     const QUESTION_URL = `https://codecyprus.org//th/api/question?session=${sessionID}`;
 
     fetch(QUESTION_URL)
         .then(res => res.json())
         .then(data => {
+
+            //Displays the question if the request was successful
             if (data.status === "OK"){
+
+                //Gets and displays the question text
                 const questionText = data.questionText;
                 questionsTextElement.innerHTML = questionText;
 
+                //Gets the question number and displays it
                 const questionNumber = data.currentQuestionIndex + 1;
                 document.getElementById("questionNumber").textContent = "QUESTION " + questionNumber;
             }
@@ -218,29 +253,51 @@
         })
 
     //ANSWER
+
+    //Function that submits the players answer
     function submitAnswer() {
+
+        //Gets the answer typed by the player
         const answer = answerElement.value;
         console.log(answer);
+
+        //Creates the URL to submit the answer
         const ANSWER_URL = `https://codecyprus.org//th/api/answer?session=${sessionID}&answer=${answer}`;
+
+
         fetch(ANSWER_URL)
             .then(res => res.json())
             .then(data => {
+
+                //Checks if the answer request was successful
                 if (data.status === "OK"){
                     console.log(data);
 
+                    //Update the players score
                     getScore();
+
+                    //Checks if answer is correct
                     if (data.correct) {
+
+                        //Checks if treasure hunt is completed
                         if (data.completed){
+
+                            //Deletes the session cookies
                             deleteCookie("sessionID");
                             deleteCookie("playerName")
+
+                            //Opens the leaderboard
                             location.href = `leaderboard.html?sessionID=${sessionID}`;
                         }
                         else {
+
+                            //Loads the next question
                             console.log("CORREST AND COMPLETED");
                             location.reload();
                         }
                     }
                     else {
+                        //Displays a message if the answer is wrong
                         alert(data.message)
                     }
                 }
@@ -250,27 +307,40 @@
                 }
             });
     }
-
+    //SKIP QUESTION
+    //Function that skips the current question
     function skipQuestion() {
-    const SKIP_URL = `https://codecyprus.org//th/api/skip?session=${sessionID}`;
-    fetch(SKIP_URL)
-        .then(response => response.json())
-        .then(data => {
-            if (data.status === "OK"){
-                if (data.completed){
-                    deleteCookie("sessionID");
-                    deleteCookie("playerName")
-                    location.href = `leaderboard.html?sessionID=${sessionID}`;
+
+        //Creates the URL to skip the question
+        const SKIP_URL = `https://codecyprus.org//th/api/skip?session=${sessionID}`;
+        fetch(SKIP_URL)
+            .then(response => response.json())
+            .then(data => {
+
+                //Checks if the skip request was successful
+                if (data.status === "OK"){
+
+                    //Checks if treasure hunt is completed
+                    if (data.completed){
+
+                        //Deletes the session cookies
+                        deleteCookie("sessionID");
+                        deleteCookie("playerName")
+
+                        //Opens the leaderborad
+                        location.href = `leaderboard.html?sessionID=${sessionID}`;
+                    }
+                    else {
+
+                        //Loads the next question
+                        location.reload();
+                    }
                 }
                 else {
-                    location.reload();
+                    alert(data.errorMessages)
                 }
-            }
-            else {
-                alert(data.errorMessages)
-            }
-        });
-    }
+            });
+        }
 </script>
 </body>
 </html>

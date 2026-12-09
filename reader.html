@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
+    <!--Connects the Instascan library to read QR codes-->
     <script src="instascan.min.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
@@ -9,6 +11,7 @@
     <style>
 
 
+        /*Styles the background of the QR reader page*/
         body{
             margin: 0;
             min-height: 100vh;
@@ -22,6 +25,7 @@
             padding: 20px;
         }
 
+        /*Styles the back button*/
         .backButton{
             position: absolute;
             top: 20px;
@@ -36,6 +40,7 @@
             font-weight: bold;
         }
 
+        /*Styles the video area where the camera appears*/
         #preview{
             display: block;
             width: 90%;
@@ -48,10 +53,12 @@
             box-sizing:border-box;
         }
 
+        /*Centers the buttons and other content*/
         .container{
             text-align: center;
         }
 
+        /*Places the buttons next to each other*/
         .item{
             display:flex;
             justify-content: center;
@@ -60,6 +67,7 @@
 
         }
 
+        /*Styles the QR reader button*/
         .button{
             background-color: #ff9100;
             color: white;
@@ -72,10 +80,12 @@
             text-shadow: 1px 1px 2px #8b552d;
         }
 
+        /*Adds hover effect for the button*/
         button:hover{
             background-color: #e68100;
         }
 
+        /*Styles the box where the scanned content appears*/
         #content{
             margin:20px auto;
             padding:15px;
@@ -89,6 +99,7 @@
             overflow-wrap: break-word;
         }
 
+        /*Styles the heading above the scanned content*/
         .resultTitle{
             color:white;
             font-weight: bold;
@@ -105,6 +116,7 @@
 
         }
 
+        /*Styles the instructions text above the camera*/
         .monocularText{
             color:white;
             font-weight: bold;
@@ -120,6 +132,7 @@
         }
 
 
+        /*Adjust the page for mobile devices*/
         @media (max-width:500px) {
             .button{
                 font-size:16px;
@@ -136,7 +149,7 @@
             
         }
 
-
+        /*Adjust the page for mobile devices*/
         @media (max-width:600px) {
 
             body{
@@ -160,68 +173,102 @@
 </head>
 <body>
 
+<!--Button that takes the player back to the previous page-->
 <button class="backButton" onClick="goBack()">Back</button>
 
+<!--Displays the monocular text on top of the page-->
 <p class="monocularText">Aim your monocular to uncover the next secret!</p>
 
+<!--Displays the camera preview-->
 <video id = "preview"></video>
 
-
+<!--Contains the QR reader buttons-->
 <div class="container" style="text-align: center;">
     <div class="item">
+
+        <!--Changes to the next available camera-->
         <button class="button" onClick="nextCamera()">Switch Camera</button>
+
+        <!--Starts the QR reader scanner-->
         <button class="button" onClick="startScanner()">Scan QR code</button>
+
+        <!--Copies the scanned content-->
         <button class="button" onClick="copyAnswer()">Copy</button>
     </div>
 
 </div>
 
+<!--Displays the heading above the scanned result-->
 <h2 class= "resultTitle">SCANNED TREASURE WILL APPEAR HERE!</h2>
 
+<!--Displays the content read from the QR code-->
 <div id="content"></div>
 
 
 <script>
 
+    //Stores the number of the currently selected camera
     let cameraIndex = 0;
+
+    //Stores all available cameras
     let allCameras = [];
+
+    //Creates the scanner variable
     var scanner = null
 
 
+    //Function that starts the QR code scanner
     function startScanner() {
+
+        //Sets the scanner options
         var opts = {
 
+            //Allows the scanner to keep scanning
             continuous: true,
 
+            //Connects the scanner to the video element
             video: document.getElementById('preview'),
 
+            //Prevents the camera image from being mirrored
             mirror: false,
 
+            //Does not capture images
             captureImage: false,
 
+            //Allows scanning in the background
             backgroundScan: true,
 
+            //Sets the waiting time between repeated scans
             refractoryPeriod: 5000,
 
+            //Sets how often the scanner checks for QR codes
             scanPeriod: 1
 
         };
 
+        //Creates a new scanner useing the selected options
         scanner = new Instascan.Scanner(opts);
 
+        //Gets all the cameras available on the device
         Instascan.Camera.getCameras().then(function (cameras) {
+
+            //Stores the available cameras
             allCameras = cameras;
             if (cameras.length > 0) {
                 cameraIndex = 0;
                 scanner.start(cameras[cameraIndex]);
             } else {
+                //Displays an error if no cameras are found
                 console.error('No cameras found.');
                 alert("No cameras found.");
             }
         }).catch(function (e) {
+
+            //Displays camera errors in the browser
             console.error(e);
         });
 
+        //Runs this code when a QR code is scanned
         scanner.addListener('scan', function (content) {
             console.log(content);
             document.getElementById("content").innerHTML = content;
@@ -231,6 +278,7 @@
 
     }
 
+    //Function that switches to another available camera
     function nextCamera() {
         console.log(allCameras);
         if (cameraIndex < allCameras.length - 1) {
@@ -244,11 +292,13 @@
         console.log(cameraIndex);
     }
 
+    //Function that copies the scanned content
     function copyAnswer() {
         const text = document.getElementById("content").innerHTML;
         navigator.clipboard.writeText(text);
     }
 
+    //Function that returns to the previous page
     function goBack() {
         window.history.back();
     }

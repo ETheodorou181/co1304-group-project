@@ -1,3 +1,4 @@
+//Gets the available treasure hunts from the API and displays their names in a list
 let challengeList= document.getElementById('challenges');
 
 fetch("https://codecyprus.org/th/api/list")

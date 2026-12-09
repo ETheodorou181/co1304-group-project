@@ -10,6 +10,7 @@
 <p>Leave the box blank for a successful start. error values: INACTIVE, EMPTY, PLAYER, APP
 ,UNKNOWN, MISSING_PARAMETER</p>
 
+<!--Allows the user to test the start API with a chosen player value-->
 <h2>Manual testing</h2>
 <input id="player" placeholder="Player value, or leave blank" />
 <input type="button" value="Start Testing" onclick="testManual()" />
@@ -17,6 +18,8 @@
 <p>Test result: <span id="testResults">Pending</span></p>
 
 <hr/>
+
+<!--Runs all predefined test cases automatically-->
 <h2>Automated testing</h2>
 <input type="button" value="Run auto tests" onclick="testAuto()" />
 <table id ="test-results-table" border="1">
@@ -29,6 +32,7 @@
 </table>
 
 <script>
+    //Stores the test inputs and their expected results
     let testPairs = [
         {player: "", expected: "OK"},
         {player: "INACTIVE", expected: "The specified treasure hunt is not active right now."},
@@ -38,6 +42,8 @@
         {player: "UNKNOWN", expected: "Could not find a treasure hunt for the specified id: 123"},
         {player: "MISSING_PARAMETER", expected:"Missing or empty parameter: player | Missing or empty parameter: app | Missing or empty parameter: treasure-hunt-id"},
     ];
+
+    //Runs a manual test and compares the actual result with the expected result
     async function testManual() {
         let player = document.getElementById("player").value.trim();
         let actual = await testStart(player);
@@ -49,6 +55,8 @@
         document.getElementById("testResults").innerHTML = (
             expected !== null && actual === expected) ? "✅" : "❌";
     }
+
+    //Runs every test case and displays the results in a table
     async function testAuto() {
         const table = document.getElementById("test-results-table");
         table.innerHTML =
@@ -67,6 +75,8 @@
                 "</tr>"
         }
     }
+
+    //Sends a test request to the API and returns its result
     async function testStart(player) {
         let url = "https://codecyprus.org/th/test-api/start";
 

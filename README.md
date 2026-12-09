@@ -6,6 +6,6 @@ The team members are:
 - Alexandros Hadjidemetriou
 - Denis Petkov
 - Markos Kontopoulos
-- Georgios Psaltis
+- George Psaltis
 - Michalis Zouvanis
 - Stelios Stylianou

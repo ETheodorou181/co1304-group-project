@@ -7,57 +7,103 @@
             color: #333333;
             background-color: #F5F0E6;
         }
+
+        h1 {
+            font: bold 40px/1.5 "Times New Roman", serif;
+        }
+
+        h2 {
+            font: bold 40px/1.5 "Times New Roman", serif;
+            color: #333333;
+
+        }
     </style>
 </head>
-<h1>Group Contributions</h1>
-<p>1. index.html: This is the landing page. It displays the game name, a brief description and many buttons with each having a different function. This file was implemented by the whole team</p>
-<p>2. app.thml: This page loads the list of treasure hunts from the code Cyprus API and shows each one as a link. Choosing a hunt opens the start page with the hunts name and ID, this was implemented by Markos Kontopoulos</p>
-<p>3. start.html: This page asks the player for their name and starts the selected treasure hunt. If the start call succeeds, it saves the session ID and player name in cookies and opens the question page. Markos Kontopoulos and Denis Petov created this</p>
-<p>4. question.html: This page loads the current question for the session. The player can type, answer and submit it, skip the question or open the QR reader. This was made by Markos Kontopoulos and Denis Petkov</p>
-<p>5. leaderboard.html: This page uses the session ID to load the top 10 scores and shows each player name and score. This was made by Markos Kontopoullos</p>
-<p>6. reader.html: This page uses the camera to scan a QR code, shows the scanned text and can copy it. It was made by Denis Petkov and Evgenios Theodorou</p>
-<p>7. cookies.js: This file creates, reads and deletes cookies. It was implemented by Denis Petkov</p>
-<p>8. cookiesButton.css: This file styles the cookies consent box. This file was made by Denis Petkov and Alexandros Hadjidemetriou</p>
-<p>9. Challenges.html: This file has an empty list myAPI.js fills that list with the names of the treasure hunts using the API. Markos Kontopoulos<p>
-<p>10. myAPI.js: This script calls the treasure hunt list API and adds one list item for each hunt. It is used by Challenges.html. </p>
-<p>10. JSON.html: This is a practice page, it turns JavaScript coded objects into JSON, then it reads the JSON text back into the objects
-of JavaScript and loops through a list of treasure hunts, this code was implemented by Alexandros Hadjidemetriou Denis Petkov and Evgenios Theodorou </p>
-<p>11. test.html: this is the testing menu, it is linked to unit testing, user acceptance testing and heuristic evaluation.
-this piece of code was done by Alexandros Hadjidemetriou Evgenios Theodorou and George Psaltis.</p>
-<p>12. testing-page.css: This file is used to style the testing menu page and this was done by Denis Petkov.</p>
-<p>13. UnitTesting.html: This page links the separate unit tests for each  API call:list, start, question, answer, score
-    and finally leaderboard, this was implemented by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>14. ListTesting.html: This page tests the list call, it checks the number of the treasure hunts returned, matches the number requests and assures that an invalid number returns the default of 10, this piece of code was done by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>15. testingStart.html: This page tests the question call which leads to it also checking the wrong answer, the correct answer, the completed hunt and an expired session. This piece of code was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
-<p>16. questionTesting.html: This page examines the question call, it checks the question type and whether the question is completed, can be skipped and either needs a location, it was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis  </p>
-<p>17. answerTesting.html: This code is testing the answer call, it checks a wrong answer, a correct answer, a completed hunt and an expired session, this was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
-<p>18. scoreTesting.html: This page tests the score call, it firstly checks the normal score  with limits of -1000, 1000, a non-numerical score, the completed and finished flags and an invalid session error, This code was done by Evgenios Theodoru, Alexandros Hadjidemetriou and George Psaltis </p>
-<p>19. LeaderBoardTesting.html: This page tests the Leaderboard call, it checks the number of the players, matches the requested size and after the negative or non-numeric size the returns the default of 42, this code was implemented by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
-<p>20. heuristicEvaluation.html: This page records the heuristic evaluation. It lists the problems found about which heuristic one breaks, where it happened and how serious it is, this piece of code was made by Denis Petkov and Alexandros Hadjidemetriou </p>
-<p>21. UAT.html: This page is for the user acceptance testing, it lists what was tested and who tested it, including the date and whether it passed or failed, this code was done by Alexandros Hadjidemetriou</p>
-<p>22. references.html: This page lists the images used in the app and mentions that each one was generated by Google and ChatGPT(AI TOOL), coding was done by Alexandros Hadjidemetriou</p>
-<p>23. Notes.html: This page shows how the group split the work of the project, this code and page was made by George Psaltis and Evgenios Theodorou</p>
-<p>24. README.md: This is the file containing all the team members names and lists the name of the project, this was done by Evgenios Theodorou </p>
-<p>25. Cookies.js: This code is to test cookies, the user has to accept the cookies button or either reject them and move on to the game, this work was done by Denis Petkov </p>
-<p>26. app.html: This is to test the starting menu, the user picks which treasure hunt to play, this page also explains the rules of the game, this code was implemented by Denis Petkov</p>
-<p>27. </p>
+    <h1>Group Contributions</h1>
+    <p>1. <b>index.html:</b> This is the landing page. It displays the game name, a brief description and many buttons with each having a different function. This file was implemented by the whole team</p>
+    <p>2. <b>app.thml:</b> This page loads the list of treasure hunts from the code Cyprus API and shows each one as a link. Choosing a hunt opens the start page with the hunts name and ID, this was implemented by Markos Kontopoulos</p>
+    <p>3. <b>start.html:</b> This page asks the player for their name and starts the selected treasure hunt. If the start call succeeds, it saves the session ID and player name in cookies and opens the question page. Markos Kontopoulos and Denis Petkov created this</p>
+    <p>4. <b>question.html:</b> This page loads the current question for the session. The player can type, answer and submit it, skip the question or open the QR reader. This was made by Markos Kontopoulos and Denis Petkov</p>
+    <p>5. <b>leaderboard.html:</b> This page uses the session ID to load the top 10 scores and shows each player name and score. This was made by Markos Kontopoulos</p>
+    <p>6. <b>reader.html:</b> This page uses the camera to scan a QR code, shows the scanned text and can copy it. It was made by Denis Petkov and Evgenios Theodorou</p>
+    <p>7. <b>cookies.js:</b> This file creates, reads and deletes cookies. It was implemented by Denis Petkov</p>
+    <p>8. <b>cookiesButton.css:</b> This file styles the cookies consent box. This file was made by Denis Petkov and Alexandros Hadjidemetriou</p>
+    <p>9. <b>Challenges.html:</b> This file has an empty list myAPI.js fills that list with the names of the treasure hunts using the API. Markos Kontopoulos<p>
+    <p>10. <b>myAPI.js:</b> This script calls the treasure hunt list API and adds one list item for each hunt. It is used by Challenges.html. </p>
+    <p>10. <b>JSON.html:</b> This is a practice page, it turns JavaScript coded objects into JSON, then it reads the JSON text back into the objects
+    of JavaScript and loops through a list of treasure hunts, this code was implemented by Alexandros Hadjidemetriou Michalis Zouvanis and Stelios Stylianou </p>
+    <p>11. <b>test.html:</b> this is the testing menu, it is linked to unit testing, user acceptance testing and heuristic evaluation.
+    this piece of code was done by Alexandros Hadjidemetriou Evgenios Theodorou and George Psaltis.</p>
+    <p>12. <b>testing-page.css:</b> This file is used to style the testing menu page and this was done by Denis Petkov.</p>
+    <p>13. <b>UnitTesting.html:</b> This page links the separate unit tests for each  API call:list, start, question, answer, score
+        and finally leaderboard, this was implemented by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
+    <p>14. <b>ListTesting.html:</b> This page tests the list call, it checks the number of the treasure hunts returned, matches the number requests and assures that an invalid number returns the default of 10, this piece of code was done by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
+    <p>15. <b>testingStart.html:</b> This page tests the question call which leads to it also checking the wrong answer, the correct answer, the completed hunt and an expired session. This piece of code was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
+    <p>16. <b>questionTesting.html:</b> This page examines the question call, it checks the question type and whether the question is completed, can be skipped and either needs a location, it was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis  </p>
+    <p>17. <b>answerTesting.html:</b> This code is testing the answer call, it checks a wrong answer, a correct answer, a completed hunt and an expired session, this was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
+    <p>18. <b>scoreTesting.html:</b> This page tests the score call, it firstly checks the normal score  with limits of -1000, 1000, a non-numerical score, the completed and finished flags and an invalid session error, This code was done by Evgenios Theodoru, Alexandros Hadjidemetriou and George Psaltis </p>
+    <p>19. <b>LeaderBoardTesting.html:</b> This page tests the Leaderboard call, it checks the number of the players, matches the requested size and after the negative or non-numeric size the returns the default of 42, this code was implemented by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
+    <p>20. <b>heuristicEvaluation.html:</b> This page records the heuristic evaluation. It lists the problems found about which heuristic one breaks, where it happened and how serious it is, this piece of code was made by Denis Petkov and Alexandros Hadjidemetriou </p>
+    <p>21. <b>UAT.html:</b> This page is for the user acceptance testing, it lists what was tested and who tested it, including the date and whether it passed or failed, this code was done by Alexandros Hadjidemetriou</p>
+    <p>22. <b>references.html:</b> This page lists the images used in the app and mentions that each one was generated by Google and ChatGPT(AI TOOL), coding was done by Alexandros Hadjidemetriou</p>
+    <p>23. <b>Notes.html:</b> This page shows how the group split the work of the project, this code and page was made by George Psaltis and Evgenios Theodorou</p>
+    <p>24. <b>README.md:</b> This is the file containing all the team members names and lists the name of the project, this was done by Evgenios Theodorou </p>
+    <p>25. <b>Cookies.js:</b> This code is to test cookies, the user has to accept the cookies button or either reject them and move on to the game, this work was done by Denis Petkov </p>
+    <p>26. <b>app.html:</b> This is to test the starting menu, the user picks which treasure hunt to play, this page also explains the rules of the game, this code was implemented by Denis Petkov</p>
 
-</h2> TEAM MEETINGS </h2>
-30 November 2026: In this team meeting we discussed about the testing part of the group project. We discussed how we are going to implement testing and where to place it.
-After some considerations we decided that the testing page will be located in the landing page as a button named "TESTING PAGE" and when pressing the button the user will be redirected
-to the main testing page. The main testing page will consist of 3 tests, which are: "UNIT TESTING", "USER ACCEPTANCE TESTING", "HEURISTIC EVALUATION". Because of lack of time we managed 
-to only implement leaderboard testing for the UNIT TESTING section. The team members present in this meeting were: Alexandria Hadjidemetriou, Evgenios Theodorou and George Psaltis.
+    <br>
 
-2 December 2026: In this meeting we discussed about the styling for every page of the group project. We talked about every page that needed to be styled better and how we are going to style it.
-After some investigations we found out that some pages were only styled for desktop devices but not for mobile devices. Because of this we adjusted every page that had that issue. Moving on we styled
-some pages that we believed needed improvements. The team members present in this meeting were: Alexandros Hadjidemetriou, Evgenios Theodorou and George Psaltis.
+<h2>TEAM MEETINGS</h2>
+    <p><b>12 October 2026:</b> In this team meeting we discussed on what the name of our group project will be and its theme. After lengthy discussions, Dennis Petkov had the idea to name our project
+    "Goose Chase Game" which was agreed upon by the team. We decided that the game would follow a fun jungle adventure theme, with the goose as the main mascot.
+    In this team meeting all team members were present.</p>
 
-5 December 2026: In this meeting we discussed about adding more unit tests and making a point system. Firstly we talked about what tests should we add in the unit testing page. After several conversations 
-we decided that we will add list testing, score testing, question testing, answer testing, start testing. Secondly we talked about the points system of the game and where it will be added.We decided that 
-the points will be displayed in the questions page under the question number. We managed to apply the point system but because of lack of time we didn't manage to implement all the testing pages. The team 
-members that were present during this meeting were: Alexandros Hadjidemetriou, Evgenios Theodorou and George Psaltis.
+    <p><b>20 October 2026:</b> In this team meeting we discussed GitHub and how it works. We explored its purpose and how it can help us work together on our group project. We also created our individual accounts
+    and set up a shared repository where we can work together. In this team meeting all team members were present.</p>
 
-7 December 2026: In this meeting we discussed about adding a reference page that references all the pictures used in for the group project and finishing the testing page by adding every test that was missing.
-After a quick recap of where we where left, we added every page that was missing from the unit testing page. Moving on we created and placed our references page in the landing page of our group project and named it "REFERENCES".
-When opening the page, we made sure that the user could clearly see every image used for the group project, while also mentioning from where we generated the image and it's prompt. The team members that were present during
-this meeting were: Alexandros Hadjidemetriou, Evgenios Theodorou, George Psaltis.
+    <p><b>26 October 2026:</b> In this team meeting we worked together to complete the week 5 lab exercises. We split into 2 groups, the first group handled Worksheet5a, which focused on social media
+    embedding. We created 3 social media accounts, one for Instagram, one for TikTok and one for Twitter(X). We decided that we will post at least 3 or more posts on every social media platform
+    and decided that Alexandros Hadjidemetriou was going t be in charge of the social media account, while all members had access to the accounts. We also added social media widgets to the landing page,
+    so that users can view all social media accounts from the landing page. The second group worked on the Worksheet5b, which focused on creating a Google Analytics account for our group project.
+    In this meeting every member of the team was present.
+    </p>
+
+    <p><b>02 November 2026:</b> In this team meeting we worked together to complete the week 6 lab exercises. We split into 2 groups, the first group focused on completing Worksheet6a that included the
+    files Challenges.html and myAPI.js. The second group focused on completing Worksheet6b, which included the file JSON.html. In this meeting every team member was present. </p>
+
+    <p><b>09 November 2026:</b>In this team meeting we worked together to complete week 7 lab exercises. We split into 2 groups, the first group focused on finishing Worksheet7a, where they had
+    to add geolocation into the treasure hunt game. The second group concentrated on Worksheet7b, which its task was to add cookies to the game. Both groups here made significant progress
+    because both worksheets played a big role for our treasure hunt game. In this team meeting every member was present. When the meeting ended, Markos Kontopoulos stayed behind in the labs
+    to work on the implementation of the files: app.html, leaderboard.html, questions.html and start.html.</p>
+
+    <p><b>16 November 2026:</b> In this team meeting we split into 2 groups. The first group was in charge of adding a QR reader for our game to help users scan QR codes while playing the game to
+    answer questions. The second group focused on styling the landing page by adjusting some buttons better and discussed potential ideas that will be posted on the social media accounts of
+    the game. In this meeting every team member was present.</p>
+
+    <p><b>23 November 2026:</b> In this team meeting we discussed the testing part of the group project. We decided that we needed to improve other things first and after move on to the testing part,
+    so we split into 3 groups. The first group created a notes page to document the groups meetings and files. The second group focused on improving the cookies part by adding a pop-up message
+    in the landing page. The third group worked on the QR reader page by fixing minor issues on its code. In this meeting every member was present.</p>
+
+    <p><b>30 November 2026:</b> In this team meeting we discussed the testing part of the group project. We discussed how we are going to implement testing and where to place it.
+    After some considerations we decided that the testing page will be located in the landing page as a button named "TESTING PAGE" and when pressing the button the user will be redirected
+    to the main testing page. The main testing page will consist of 3 tests, which are: "UNIT TESTING", "USER ACCEPTANCE TESTING", "HEURISTIC EVALUATION". Because of lack of time we managed
+        to only implement leaderboard testing for the UNIT TESTING section. The team members present in this meeting were: Alexandria Hadjidemetriou, Evgenios Theodorou and George Psaltis.</p>
+
+    <p><b>02 December 2026:</b> In this meeting we discussed the styling for every page of the group project. We talked about every page that needed to be styled better and how we are going to style it.
+    After some investigations we found out that some pages were only styled for desktop devices but not for mobile devices. Because of this we adjusted every page that had that issue. Moving on we styled
+    some pages that we believed needed improvements. The team members present in this meeting were: Alexandros Hadjidemetriou, Evgenios Theodorou and George Psaltis.</p>
+
+    <p><b>05 December 2026:</b> In this meeting we discussed adding more unit tests and making a point system. Firstly we talked about what tests should we add in the unit testing page. After several conversations
+    we decided that we will add list testing, score testing, question testing, answer testing, start testing. Secondly we talked about the points system of the game and where it will be added.We decided that
+    the points will be displayed in the questions page under the question number. We managed to apply the point system but because of lack of time we didn't manage to implement all the testing pages. The team
+    members that were present during this meeting were: Alexandros Hadjidemetriou, Evgenios Theodorou and George Psaltis.</p>
+
+    <p><b>07 December 2026:</b> In this meeting we discussed adding a reference page that references all the pictures used in for the group project and finishing the testing page by adding every test that was missing.
+    After a quick recap of where we were left, we added every page that was missing from the unit testing page. Moving on we created and placed our references page in the landing page of our group project and named it "REFERENCES".
+    When opening the page, we made sure that the user could clearly see every image used for the group project, while also mentioning from where we generated the image and it's prompt. The team members that were present during
+    this meeting were: Alexandros Hadjidemetriou, Evgenios Theodorou, George Psaltis.</p>
+
+    <p><b>08 December 2026:</b> In this team meeting we focused on adding comments for every file of our group project and updating our notes.html file. We split into 2 groups, the first one focused on putting comments
+    for every file that didn't have any. The second group focused on updating the team notes by explaining what every file does, who worked on the file and all our team meeting in detail. The first group successfully
+    implemented comments on all files, while the second group didn't finish all the work that had to be done. The members present during this meeting were: Alexandros Hadjidemetriou, Evgenios Theodorou amd George Psaltis </p>
+

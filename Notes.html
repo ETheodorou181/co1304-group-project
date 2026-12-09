@@ -10,54 +10,34 @@
     </style>
 </head>
 <h2>Group Contributions</h2>
-<p>1. index.html: This is the landing page. It displays the game name, a bried description and many buttons with each having a different function. This file was implemented by the whole team</p>
+<p>1. index.html: This is the landing page. It displays the game name, a brief description and many buttons with each having a different function. This file was implemented by the whole team</p>
 <p>2. app.thml: This page loads the list of treasure hunts from the code Cyprus API and shows each one as a link. Choosing a hunt opens the start page with the hunts name and ID, this was implemented by Markos Kontopoulos</p>
 <p>3. start.html: This page asks the player for their name and starts the selected treasure hunt. If the start call succeeds, it saves the session ID and player name in cookies and opens the question page. Markos Kontopoulos and Denis Petov created this</p>
 <p>4. question.html: This page loads the current question for the session. The player can type, answer and submit it, skip the question or open the QR reader. This was made by Markos Kontopoulos and Denis Petkov</p>
 <p>5. leaderboard.html: This page uses the session ID to load the top 10 scores and shows each player name and score. This was made by Markos Kontopoullos</p>
 <p>6. reader.html: This page uses the camera to scan a QR code, shows the scanned text and can copy it. It was made by Denis Petkov and Evgenios Theodorou</p>
 <p>7. cookies.js: This file creates, reads and deletes cookies. It was implemented by Denis Petkov</p>
-<p>8. cookiesButton.css: This file styles the cookies concent box. This file was made by Denis Petkov and Alexandros Hadjidemetriou</p>
+<p>8. cookiesButton.css: This file styles the cookies consent box. This file was made by Denis Petkov and Alexandros Hadjidemetriou</p>
 <p>9. Challenges.html: This file has an empty list myAPI.js fills that list with the names of the treasure hunts using the API. Markos Kontopoulos<p>
-<p>10. myAPI.js: this script calls the treasure hunt list API and adds one list item for each hunt. It is used by Challenges.html. </p>
-<p>10. JSON.html is a practice page . It turns JavaScript coded objects into  Json , then i reads the json text back into the objects
-of javaScript and loops through a list of treasure hunts.
-This code was implemented by Alexandros Hadjidemetriou Denis Petkov and Evgenios Theodorou </p>
-<p>11. test.html , this is the testing menu . it is linked to unit testing , user acceptance testing and heruistic evaluation
-this piece of code was done by Alexandros Hadjidemetriou Evgenios Theodorou and George Psaltis  </p>
-<p>12.testing-page.css , this file is used to style the testing menu page and this was done by Denis Petkov  </p>
-<p>13.UnitTesting.html , this page links the seperate unit tests for each  API call:  list , start , question , answer , score 
-    and finally leaderboard  . This was implemented by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>14.ListTesting.html , this page tests the list call  . It checks the number of the treasure hunts returned matches 
-, the number requestes and that an invalid number returns  the default of 10
-    .This piece of code was done yet again by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>15. testingStart.html  . This page tests the question call which leads to it also checking the wrong answer, the correct answer 
-, the completed hunt and an expired session . This line of code was also implemented by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>16. questionTesting.html this page examines the question call . 
-    It checks the question type and whether the question is completed , can be skipped and either needs a location . Implementation was by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis  </p>
-<p>17. answerTesting.html . This code is testing the answer call . It checks a wrong answer , a correct answer , a completed hunt and an expired session 
-. This was done by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>18.scoreTesting.html this page tests the score call . It firstly checks the normal score  with limits of -1000, 1000
- , a non numerical score , the completed and finished flags and an invalid session error. 
-    This lines of code were discussed and implemented by Evgenios Theodoru , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>19. LeaderBoardTesting.html . This page is to test the Leaderboard call . It checks the number of the player  matches , 
- the requested size and after the negative or non numeric size the returns the defualt of 42 .
-Finally this code was implemented by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
-<p>20.Heuristic Evaluation.html . This page records the heuristic evaluation . It lists the problems found  about which
-heuristic one breaks , where it happened and how serious it is . 
-The lines of code of this page where made by Denis Petkov and Alexandros Hadjidemetriou </p>
-<p>21.UAT.html this page is for the user acceptance testing . It lists what was tested and who tested it 
-    , including also the date and wether it passed or failed . This coding page was done by Alexandros Hadjidemetriou </p>
-<p>22.references.html . This page lists the images used in the app and mentioned of each one was generated by ChatGPT(AI TOOL).
-coding was done by Alexandros Hadjidemetriou </p>
-<p>23.Notes.html  This page shows how and each group split the work about the project . This code and page was implemented by George Psaltis </p>
-<p>24.README.md . It is the file names of the team members Evgenios Theodorou , Alexandros Hadjidemetriou , Denis Petkov , Markos Kontopoulos 
-George Psaltis , Michalis Zouvanis , Stelios Stylianou </p>
-<p>25.Cookies.js . This code is to test cookies . The users has to accept the cookies button or either reject them and move on to the game .
-This work was done by Denis Petkov </p>
-<p>26.app.html . This is to test the starting menu . The user clicks on 2 seperate tresure hunts which lead to 2 seperated screens . 
-This code was implemented by Denis Petkov and Stelios Stylianou </p>
-<p>27.cookiesButtons.css . This test the cookies button . It is the css code for the cookies in the index file just like the cookies in the js file 
-. This was done by Denis Petkov </p>
-<p>28. index.html . This is the landing page and the most important page of the whole code . This code was helped to be implemented by all the Team members</p>
-<p>29.</p>
+<p>10. myAPI.js: This script calls the treasure hunt list API and adds one list item for each hunt. It is used by Challenges.html. </p>
+<p>10. JSON.html: This is a practice page, it turns JavaScript coded objects into JSON, then it reads the JSON text back into the objects
+of JavaScript and loops through a list of treasure hunts, this code was implemented by Alexandros Hadjidemetriou Denis Petkov and Evgenios Theodorou </p>
+<p>11. test.html: this is the testing menu, it is linked to unit testing, user acceptance testing and heuristic evaluation.
+this piece of code was done by Alexandros Hadjidemetriou Evgenios Theodorou and George Psaltis.</p>
+<p>12. testing-page.css: This file is used to style the testing menu page and this was done by Denis Petkov.</p>
+<p>13. UnitTesting.html: This page links the separate unit tests for each  API call:list, start, question, answer, score
+    and finally leaderboard, this was implemented by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
+<p>14. ListTesting.html: This page tests the list call, it checks the number of the treasure hunts returned, matches the number requests and assures that an invalid number returns the default of 10, this piece of code was done by Evgenios Theodorou , Alexandros Hadjidemetriou and George Psaltis </p>
+<p>15. testingStart.html: This page tests the question call which leads to it also checking the wrong answer, the correct answer, the completed hunt and an expired session. This piece of code was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
+<p>16. questionTesting.html: This page examines the question call, it checks the question type and whether the question is completed, can be skipped and either needs a location, it was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis  </p>
+<p>17. answerTesting.html: This code is testing the answer call, it checks a wrong answer, a correct answer, a completed hunt and an expired session, this was done by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
+<p>18. scoreTesting.html: This page tests the score call, it firstly checks the normal score  with limits of -1000, 1000, a non-numerical score, the completed and finished flags and an invalid session error, This code was done by Evgenios Theodoru, Alexandros Hadjidemetriou and George Psaltis </p>
+<p>19. LeaderBoardTesting.html: This page tests the Leaderboard call, it checks the number of the players, matches the requested size and after the negative or non-numeric size the returns the default of 42, this code was implemented by Evgenios Theodorou, Alexandros Hadjidemetriou and George Psaltis </p>
+<p>20. Heuristic Evaluation.html: This page records the heuristic evaluation. It lists the problems found about which heuristic one breaks, where it happened and how serious it is, this piece of code was made by Denis Petkov and Alexandros Hadjidemetriou </p>
+<p>21. UAT.html: This page is for the user acceptance testing, it lists what was tested and who tested it, including the date and whether it passed or failed, this code was done by Alexandros Hadjidemetriou</p>
+<p>22. references.html: This page lists the images used in the app and mentions that each one was generated by Google and ChatGPT(AI TOOL), coding was done by Alexandros Hadjidemetriou</p>
+<p>23. Notes.html: This page shows how the group split the work of the project, this code and page was made by George Psaltis and Evgenios Theodorou</p>
+<p>24. README.md: This is the file containing all the team members names and lists the name of the project, this was done by Evgenios Theodorou </p>
+<p>25. Cookies.js: This code is to test cookies, the user has to accept the cookies button or either reject them and move on to the game, this work was done by Denis Petkov </p>
+<p>26. app.html: This is to test the starting menu, the user picks which treasure hunt to play, this page also explains the rules of the game, this code was implemented by Denis Petkov</p>
+<p>27. </p>

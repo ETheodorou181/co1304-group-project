@@ -1,4 +1,4 @@
-const cacheName = 'simple-app';
+const cacheName = 'simple-app-v2';
 const filesToCache = [
     './',
     'index.html',

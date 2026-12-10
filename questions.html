@@ -121,7 +121,28 @@
             z-index: 1;
             box-sizing: border-box;
         }
-
+        .answer-option{
+            display:inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #8b552d;
+            color: white;
+            border:3px solid #d6a96c;
+            border-radius: 12px;
+            padding:15px 25px;
+            margin: 8px;
+            min-width: 90px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .answer-option:has(input:checked){
+            background-color: #ff9100;
+            border-color: white;
+        }
+        .answer-option input{
+            margin-right: 8px;
+        }
         /*Adjusts the page styling for mobile devices*/
         @media (max-width: 600px) {
             body {
@@ -227,8 +248,8 @@
 <!--Displays the current question text-->
 <p id="questionText"></p>
 
-<!--Input field where the player types their answer-->
-<input type="text" id="answerText" placeholder="Enter your answer"/>
+<!--Displays the answer options depending on question type-->
+<div id="answerArea"></div>
 
 <!--Button used to submit the answer-->
 <input type="button" value="Submit" onclick="submitAnswer()" />
@@ -245,8 +266,56 @@
 
     //Gets the HTML elements used for the question and answer
     const questionsTextElement = document.getElementById("questionText");
-    const answerElement = document.getElementById("answerText");
+    const answerAreaElement = document.getElementById("answerArea");
 
+    let currentQuestionType;
+    function displayAnswerInput(questionType) {
+        currentQuestionType = questionType;
+
+        answerAreaElement.innerHTML = "";
+
+        if (questionType === "BOOLEAN") {
+            answerAreaElement.innerHTML += `
+                <label class="answer-option">
+                    <input type="radio" name="answerChoice" value="true"/>
+                    True
+                </label>
+                <label class="answer-option">
+                    <input type="radio" name="answerChoice" value="false"/>
+                    False
+                </label>
+            `;
+        }    else if (questionType === "MCQ") {
+            answerAreaElement.innerHTML += `
+                <label class="answer-option">
+                    <input type="radio" name="answerChoice" value="A"/>
+                    A
+                </label>
+
+                <label class="answer-option">
+                    <input type="radio" name="answerChoice" value="B"/>
+                    B
+                </label>
+                 <label class="answer-option">
+                    <input type="radio" name="answerChoice" value="C"/>
+                    C
+                </label>
+                 <label class="answer-option">
+                    <input type="radio" name="answerChoice" value="D"/>
+                    D
+                </label>
+            `;
+        }
+        else if (
+            questionType === "INTEGER" ||
+            questionType === "NUMERIC" ||
+            questionType === "TEXT"
+        ){
+            answerAreaElement.innerHTML += `
+            <input type="text" id="answerText" placeholder="Enter your answer...">
+            `;
+        }
+    }
     /* Shows or hides the map*/
     function toggleMap() {
         if (!map){
@@ -293,6 +362,7 @@
                 const longitude = position.coords.longitude;
 
                 locationButton.textContent = "Location shared";
+                locationStatus.textContent = "";
 
                 let routePoints = JSON.parse(
                     localStorage.getItem("route" + sessionID) || "[]"
@@ -411,6 +481,7 @@
                 const questionText = data.questionText;
                 questionsTextElement.innerHTML = questionText;
 
+                displayAnswerInput(data.questionType);
                 //Gets the question number and displays it
                 const questionNumber = data.currentQuestionIndex + 1;
                 document.getElementById("questionNumber").textContent = "QUESTION " + questionNumber;
@@ -426,11 +497,30 @@
     function submitAnswer() {
 
         //Gets the answer typed by the player
-        const answer = answerElement.value;
+        let answer;
+
+        if (currentQuestionType === "BOOLEAN"||currentQuestionType === "MCQ") {
+            const selectedAnswer = document.querySelector(
+                'input[name="answerChoice"]:checked'            );
+            if (!selectedAnswer) {
+                alert("Please select a valid answer!");
+                return;
+            }
+
+            answer = selectedAnswer.value;
+        }else{
+            answer = document.getElementById("answerText").value.trim();
+
+            if (answer === "") {
+                alert("Please enter an answer... ");
+                return;
+            }
+        }
         console.log(answer);
 
         //Creates the URL to submit the answer
-        const ANSWER_URL = `https://codecyprus.org//th/api/answer?session=${sessionID}&answer=${answer}`;
+        const ANSWER_URL =
+            `https://codecyprus.org/th/api/answer?session=${encodeURIComponent(sessionID)}&answer=${encodeURIComponent(answer)}`;
 
 
         fetch(ANSWER_URL)
@@ -480,7 +570,7 @@
     function skipQuestion() {
 
         //Creates the URL to skip the question
-        const SKIP_URL = `https://codecyprus.org//th/api/skip?session=${sessionID}`;
+        const SKIP_URL = `https://codecyprus.org/th/api/skip?session=${sessionID}`;
         fetch(SKIP_URL)
             .then(response => response.json())
             .then(data => {

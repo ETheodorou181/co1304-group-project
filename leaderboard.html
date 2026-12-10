@@ -25,7 +25,24 @@
             color:#fff2c2;
             font-size:45px;
             text-shadow:2px 2px 2px #542b12;
-            margin-top:40px;
+            margin-top:200px;
+        }
+
+        /*styles the congratulations message*/
+        #congratulations {
+            display: block;
+            box-sizing: border-box;
+            width: 400px;
+            max-width: calc(100% - 40px);
+            margin: 20px auto;
+            padding: 15px;
+            text-align: center;
+            background-color: #8b552d;
+            border: 3px solid #ffd27f;
+            border-radius: 15px;
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
         }
 
         /*Styles the leaderboard*/
@@ -43,6 +60,31 @@
             line-height:2;
         }
 
+        /* Styles the player's personal score */
+        #your-score {
+            box-sizing: border-box;
+            width: 400px;
+            max-width: calc(100% - 40px);
+            margin: 20px auto;
+            padding: 15px;
+            text-align: center;
+            background-color: #8b552d;
+            border: 3px solid #ffd27f;
+            border-radius: 15px;
+            color: #fff2c2;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        #your-score h3 {
+            margin: 0 0 10px;
+        }
+
+        #your-score p {
+            margin: 0;
+        }
+
+
 
         /*Styles the page for mobile phones*/
         @media (max-width: 600px) {
@@ -52,14 +94,21 @@
 
             h1{
                 font-size:30px;
-                margin-top:95px;
+                margin-top:200px;
             }
 
             #leaderboard {
                 width: 75%;
                 margin-top: 100px;
                 font-size: 16px;
-
+            }
+            #congratulations {
+                width: calc(100% - 40px);
+                font-size: 18px;
+            }
+            #your-score {
+                width: calc(100% - 40px);
+                font-size: 18px;
             }
 
         }
@@ -71,10 +120,21 @@
 <!--Displays the leaderboard heading-->
 <h1>LEADERBOARD</h1>
 
+    <!--Displays a congatulations message-->
+<div id="congratulations">
+    Congrats, you finished the puzzle!
+</div>
 <!--Displays the players and their current scores-->
 <ol id="leaderboard">
 
 </ol>
+
+
+<!--Display the player's score even if it isn't in the top 10-->
+<div id="your-score">
+    <h3>YOUR SCORE</h3>
+    <p id="player-score">Loading your score...</p>
+</div>
 
 <script>
 
@@ -119,6 +179,29 @@
             alert(data.errorMessages);
         }
     })
+
+    // Creates the URL to get the player's personal score
+    const SCORE_URL = `https://codecyprus.org/th/api/score?session=${sessionID}`;
+
+    // Sends a request to get the player's score
+    fetch(SCORE_URL)
+        .then(response => response.json())
+        .then(data => {
+
+            // Checks if the request was successful
+            if (data.status === "OK") {
+
+                // Displays the player's name and score
+                document.getElementById('player-score').textContent =
+                    `${data.player} - ${data.score} points`;
+            }
+            else {
+                // Displays an error message if the request failed
+                document.getElementById('player-score').textContent =
+                    "Unable to retrieve your score.";
+            }
+        });
+
 </script>
 </body>
 </html>

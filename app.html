@@ -76,6 +76,22 @@
 
     }
 
+    .backButton{
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        background-color: #8b552d;
+        color: white;
+        border: 3px solid #d6a96c;
+        border-radius: 12px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+
+
 
     /*Adjusts the page for mobile devices*/
     @media (max-width: 600px){
@@ -122,6 +138,9 @@
 <!--Displays available treasure hunts-->
 <div id="treasureHunts">
 
+<!--Button that takes the player back to the previous page-->
+<button class="backButton" onClick="goBack()">Back</button>
+
 </div>
 
 <script>
@@ -142,6 +161,11 @@
                 alert(data.errorMessages);
             }
         })
+
+    //Function that returns to the previous page
+    function goBack() {
+        window.history.back();
+    }
 </script>
 
 <!--Displays game rules -->

@@ -61,6 +61,20 @@
 
     }
 
+    .backButton{
+        position: absolute;
+        top: 10px;
+        left: 20px;
+        background-color: #8b552d;
+        color: white;
+        border: 3px solid #d6a96c;
+        border-radius: 12px;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
     /*Adjusts layout for mobile devices*/
     @media (max-width:600px){
 
@@ -98,6 +112,9 @@
 <!--Collects the players name before starting-->
 <input type="text" placeholder="Enter your name" id="playerName" />
 <input type="button" value="Start Treasure Hunt" id="startButton" onclick="start()" />
+
+<!--Button that takes the player back to the previous page-->
+<button class="backButton" onClick="goBack()">Back</button>
 
 
 <script>
@@ -138,6 +155,12 @@
                 document.getElementById("startButton").click();
             }
         });
+
+
+    //Go back button function
+    function goBack() {
+        window.history.back();
+    }
 
 </script>
 </body>

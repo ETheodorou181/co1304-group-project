@@ -211,9 +211,11 @@
 <p id="playerScore">Points: 0</p>
 
 <!--Displays the players current location-->
-<p id="locationStatus">Getting your location.</p>
+<p id="locationStatus">Your location has not been shared.</p>
 
-
+<button id="locationButton" onclick="getPlayerLocation()">
+    Share my location
+</button>
 
 <button id="mapToggleButton" onclick="toggleMap()" disabled>
     Getting map ready...
@@ -269,9 +271,16 @@
         }
     }
 
-    let map; /*Stores the map*/
+    let map;
+    let routeLayer;
+    let locationUpdateInterval;
+
     function getPlayerLocation() {
         const locationStatus = document.getElementById("locationStatus");
+        const locationButton = document.getElementById("locationButton");
+
+        locationButton.disabled = true;
+        locationButton.textContent = "Getting location...";
 
         //Checks if the browser supports GPs
         if (!navigator.geolocation) {
@@ -283,6 +292,8 @@
                 const latitude = position.coords.latitude;
                 const longitude = position.coords.longitude;
 
+                locationButton.textContent = "Location shared";
+
                 let routePoints = JSON.parse(
                     localStorage.getItem("route" + sessionID) || "[]"
                 ); /*Loads previously saved locations*/
@@ -292,43 +303,62 @@
 
                 localStorage.setItem("route" + sessionID, JSON.stringify(routePoints));
 
-                //Creates the OpenStreetMap layer
-                map = L.map("map").setView([latitude, longitude],16);
+                if (!map) {
+                    map = L.map("map").setView([latitude, longitude], 17);
 
-                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
-                    maxZoom: 19,
-                    attribution:"&copy, OpenStreetMap"
-                }).addTo(map);
+                    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+                        maxZoom: 19,
+                        attribution: "&copy, OpenStreetMap"
+                    }).addTo(map);
+                } else {
+                    map.setView([latitude, longitude], 17);
+                }
+
 
                 /*Adds OpenStreetMap tiles*/
                 document.getElementById("mapToggleButton").disabled = false;
                 document.getElementById("mapToggleButton").textContent = "Show Map";
 
+                if (routeLayer){
+                    routeLayer.clearLayers();
+                }else{
+                    routeLayer = L.layerGroup().addTo(map);
+                }
+
                 routePoints.forEach(function (point, index) {
                     L.marker(point)
-                        .addTo(map)
+                        .addTo(routeLayer)
                         .bindPopup("Location" + (index + 1));
                 }); /*Adds a marker for every location*/
 
                 if (routePoints.length > 1) {
-                    L.polyline(routePoints,{
-                    color:"red",
-                    weight: 4
-                    }).addTo(map);
+                    L.polyline(routePoints, {
+                        color: "red",
+                        weight: 4
+                    }).addTo(routeLayer);
 
-                    map.fitBounds(routePoints);
+                    map.setView([latitude, longitude], 17);
                 }
-                //Displays the coords on the page
-                locationStatus.textContent =
-                    "Latitude: " + latitude.toFixed(6)+
-                    "| longitude: " + longitude.toFixed(6);
-            },
-            function (error) {
-                //Displays an error if GPS cannot be accessed
-                locationStatus.textContent ="Could not get location." + error.message;
+                if (!locationUpdateInterval) {
+                    locationUpdateInterval = setInterval(function () {
+                        getPlayerLocation();
+                    }, 120000);
+                }
+                },
+                function (error) {
+                    //Displays an error if GPS cannot be accessed
+                    locationStatus.textContent ="Could not get location." + error.message;
 
-                document.getElementById("mapToggleButton").disabled = false;
-                document.getElementById("mapToggleButton").textContent = "Show Map";
+                    locationButton.disabled = false;
+                    locationButton.textContent = "Try again.";
+
+                    document.getElementById("mapToggleButton").disabled = false;
+                    document.getElementById("mapToggleButton").textContent = "Show Map";
+                },
+                {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
             }
         );
     }
@@ -337,8 +367,6 @@
     const params = new URLSearchParams(window.location.search);
     const sessionID = params.get("sessionID") || getCookie("sessionID");
 
-    //Gets the player's Location when the page loads
-    getPlayerLocation();
     //Gets the players current score from the API
     function getScore() {
         //Creates the URL used to request the players score

@@ -17,26 +17,7 @@
       <script src = "Cookies.js" defer ></script>
       <link rel = "stylesheet" href = "cookiesButton.css">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <script>
-      //Function that checks if browser supports geolocation
-      //and gets the user's location.
-      function getLocation(){
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(showPosition);
-        }
-        else {
-            alert("Geolocation is not supported by your browser.");
-        }
 
-      }
-      //Function that displays the user's latitude and longitude
-      function showPosition(position){
-          alert("Latitude: " + position.coords.latitude + ", Longitude" + position.coords.longitude);
-          position.coords.latitude
-          position.coords.longitude
-      }
-      getLocation();
-      </script>
       <style>
 
           /*Styles the game title image*/

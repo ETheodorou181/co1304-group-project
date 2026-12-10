@@ -44,16 +44,18 @@
         }
         /*styles the congratulations message*/
         #congratulations {
-        width: 400px;
-        margin: 20px auto 0;
-        padding: 15px;
-        text-align: center;
-        background-color: #8b552d;
-        border: 3px solid #ffd27f;
-        border-radius: 15px;
-        color: #fff2c2;
-        font-size: 22px;
-        font-weight: bold;
+            box-sizing: border-box;
+            width: 400px;
+            max-width: calc(100% - 40px);
+            margin: 20px auto 0;
+            padding: 15px;
+            text-align: center;
+            background-color: #8b552d;
+            border: 3px solid #ffd27f;
+            border-radius: 15px;
+            color: #fff2c2;
+            font-size: 22px;
+            font-weight: bold;
         }
 
 
@@ -88,10 +90,9 @@
 <h1>LEADERBOARD</h1>
 
     <!--Displays a congatulations message-->
-    #congratulations {
-    width: 75%;
-    font-size: 18px;
-    }
+<div id="congratulations">
+    Congrats, you finished the puzzle!
+</div>
 <!--Displays the players and their current scores-->
 <ol id="leaderboard">
 

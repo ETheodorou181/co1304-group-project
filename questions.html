@@ -474,6 +474,12 @@
         .then(res => res.json())
         .then(data => {
 
+            //Checks if there are any questions left
+            if (data.currentQuestionIndex >= data.numOfQuestions) {
+                location.href = `leaderboard.html?session=${sessionID}`;
+                return;
+            }
+
             //Displays the question if the request was successful
             if (data.status === "OK"){
 

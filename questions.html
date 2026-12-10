@@ -361,13 +361,16 @@
                 const latitude = position.coords.latitude;
                 const longitude = position.coords.longitude;
 
-                const location_URL = `https://codecyprus.org/th/api/location?session=${encodeURIComponent(sessionID)}&latitude=${latitude}&longitude=${longitude}&longitude=${longitude}`;
+                const location_URL = `https://codecyprus.org/th/api/location?session=${encodeURIComponent(sessionID)}&latitude=${latitude}&longitude=${longitude}`;
 
                 fetch(location_URL)
                     .then(response => response.json())
                     .then(data => {
                         if (data.status === "OK") {
                             console.log("Location sent successfully." ,data.message);
+                            locationButton.textContent = "Location shared";
+                            locationStatus.textContent = "";
+
                         }else{
                             console.log("Location error", data.errorMessages);
                         }
@@ -375,8 +378,6 @@
                     .catch(error => {
                         console.log("Could not send location", error);
                     });
-                locationButton.textContent = "Location shared";
-                locationStatus.textContent = "";
 
                 let routePoints = JSON.parse(
                     localStorage.getItem("route" + sessionID) || "[]"

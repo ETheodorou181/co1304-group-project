@@ -174,10 +174,12 @@
                 margin: 15px auto;
             }
             #mapToggleButton{
+                display:block;
                 width:90%;
                 max-width: 350px;
                 min-height: 50px;
                 font-size: 17px;
+                margin: 15px auto;
             }
             input[type="text"]{
                 width:90%;
@@ -241,6 +243,10 @@
     const answerElement = document.getElementById("answerText");
 
     function toggleMap() {
+        if (!map){
+            alert("Map isn't available!");
+            return;
+        }
 
         const mapElement = document.getElementById("map");
         const mapButton = document.getElementById("mapToggleButton");
@@ -315,6 +321,9 @@
             function (error) {
                 //Displays an error if GPS cannot be accessed
                 locationStatus.textContent ="Could not get location." + error.message;
+
+                document.getElementById("mapToggleButton").disabled = false;
+                document.getElementById("mapToggleButton").textContent = "Show Map";
             }
         );
     }

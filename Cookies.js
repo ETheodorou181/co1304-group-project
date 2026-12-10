@@ -25,21 +25,23 @@ const rejectBtn = document.querySelector(".rejectButton");
 
 
 //Displays the cookie consent box if consent has not been accepted
-if(getCookie("cookiesConsent") !=="accepted" ){
-    consentBox.style.display = "block";
-}
+if(consentBox && acceptBtn && rejectBtn) {
+    if (getCookie("cookiesConsent") !== "accepted") {
+        consentBox.style.display = "block";
+    }
 
 //Saves the users acceptance of cookies
-acceptBtn.addEventListener("click",function() {
-    setCookie("cookiesConsent", "accepted", 365);
-    consentBox.style.display = "none";
-});
+    acceptBtn.addEventListener("click", function () {
+        setCookie("cookiesConsent", "accepted", 365);
+        consentBox.style.display = "none";
+    });
 
 //Deletes the consent cookie if the user rejects cookies
-rejectBtn.addEventListener("click",function() {
-    deleteCookie("cookiesConsent");
-    consentBox.style.display = "none";
-});
+    rejectBtn.addEventListener("click", function () {
+        deleteCookie("cookiesConsent");
+        consentBox.style.display = "none";
+    });
+}
 
 
 

@@ -1,5 +1,5 @@
 # co1034-group-project
-A project that describes the collaboration features of Git and GitHub to CO1304 student 
+A project that describes the collaboration features of Git and GitHub from CO1034 students 
 
 The team members are:
 - Evgenios Theodorou

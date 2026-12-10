@@ -19,8 +19,6 @@
             background-repeat: no-repeat;
             font-family: 'Arial', sans-serif;
             text-align: center;
-            overflow: hidden;
-
         }
 
         /*Styles the number heading*/
@@ -112,7 +110,16 @@
             box-shadow: 0 4px 10px black;
 
             }
-
+        #map{
+            display:none;
+            width:80%;
+            height:300px;
+            margin:20px auto;
+            border:4px solid #d6a96c;
+            border-radius: 15px;
+            z-index: 1;
+            box-sizing: border-box;
+        }
 
         /*Adjusts the page styling for mobile devices*/
         @media (max-width: 600px) {
@@ -159,10 +166,40 @@
                 margin: 12px auto;
 
             }
-
+            #map{
+                width:100%;
+                height:45vh;
+                min-height: 280px;
+                max-height: 420px;
+                margin: 15px auto;
+            }
+            #mapToggleButton{
+                display:block;
+                width:90%;
+                max-width: 350px;
+                min-height: 50px;
+                font-size: 17px;
+                margin: 15px auto;
+            }
+            input[type="text"]{
+                width:90%;
+                max-width: 350px;
+                min-height: 45px;
+                box-sizing: border-box;
+                font-size: 16px;
+            }
+            input[type="button"]{
+                width:90%;
+                max-width: 350px;
+                min-height: 48px;
+                font-size: 16px;
+            }
         }
 
     </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body>
 
@@ -173,7 +210,14 @@
 <p id="playerScore">Points: 0</p>
 
 <!--Displays the players current location-->
-<p id="locationStatus">Getting your location..</p>
+<p id="locationStatus">Getting your location.</p>
+
+<button id="mapToggleButton" onclick="toggleMap()" disabled>
+    Getting map ready...
+</button>
+
+<!--Displays the player's route map-->
+<div id="map"></div>
 
 <!--Displays the current question text-->
 <p id="questionText"></p>
@@ -198,6 +242,30 @@
     const questionsTextElement = document.getElementById("questionText");
     const answerElement = document.getElementById("answerText");
 
+    function toggleMap() {
+        if (!map){
+            alert("Map isn't available!");
+            return;
+        }
+
+        const mapElement = document.getElementById("map");
+        const mapButton = document.getElementById("mapToggleButton");
+
+        if (mapElement.style.display === "none" || mapElement.style.display === "") {
+
+            mapElement.style.display = "block";
+            mapButton.textContent = "Hide Map";
+
+            //Adjust the map size when it becomes visible
+            map.invalidateSize();
+        }
+        else {
+            mapElement.style.display = "none";
+            mapButton.textContent = "Show Map";
+        }
+    }
+
+    let map;
     function getPlayerLocation() {
         const locationStatus = document.getElementById("locationStatus");
 
@@ -210,6 +278,41 @@
             function (position) {
                 const latitude = position.coords.latitude;
                 const longitude = position.coords.longitude;
+
+                let routePoints = JSON.parse(
+                    localStorage.getItem("route" + sessionID) || "[]"
+                );
+
+                //Saves the player's current location
+                routePoints.push([latitude, longitude]);
+
+                localStorage.setItem("route" + sessionID, JSON.stringify(routePoints));
+
+                //Creates the OpenStreetMap layer
+                map = L.map("map").setView([latitude, longitude],16);
+
+                L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+                    maxZoom: 19,
+                    attribution:"&copy, OpenStreetMap"
+                }).addTo(map);
+
+                document.getElementById("mapToggleButton").disabled = false;
+                document.getElementById("mapToggleButton").textContent = "Show Map";
+
+                routePoints.forEach(function (point, index) {
+                    L.marker(point)
+                        .addTo(map)
+                        .bindPopup("Location" + (index + 1));
+                });
+
+                if (routePoints.length > 1) {
+                    L.polyline(routePoints,{
+                    color:"red",
+                    weight: 4
+                    }).addTo(map);
+
+                    map.fitBounds(routePoints);
+                }
                 //Displays the coords on the page
                 locationStatus.textContent =
                     "Latitude: " + latitude.toFixed(6)+
@@ -218,16 +321,19 @@
             function (error) {
                 //Displays an error if GPS cannot be accessed
                 locationStatus.textContent ="Could not get location." + error.message;
+
+                document.getElementById("mapToggleButton").disabled = false;
+                document.getElementById("mapToggleButton").textContent = "Show Map";
             }
         );
     }
-    //Gets the player's Location when the page loads
-    getPlayerLocation();
 
     //Gets the session ID from the URL or cookies
     const params = new URLSearchParams(window.location.search);
     const sessionID = params.get("sessionID") || getCookie("sessionID");
 
+    //Gets the player's Location when the page loads
+    getPlayerLocation();
     //Gets the players current score from the API
     function getScore() {
         //Creates the URL used to request the players score
@@ -259,7 +365,7 @@
     //GET CURRENT QUESTION
 
     //Creates the URL to get the current question
-    const QUESTION_URL = `https://codecyprus.org//th/api/question?session=${sessionID}`;
+    const QUESTION_URL = `https://codecyprus.org/th/api/question?session=${sessionID}`;
 
     fetch(QUESTION_URL)
         .then(res => res.json())

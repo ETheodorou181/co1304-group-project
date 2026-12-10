@@ -111,12 +111,14 @@
 
             }
         #map{
+            display:none;
             width:80%;
             height:300px;
             margin:20px auto;
             border:4px solid #d6a96c;
             border-radius: 15px;
             z-index: 1;
+            box-sizing: border-box;
         }
 
         /*Adjusts the page styling for mobile devices*/
@@ -164,7 +166,32 @@
                 margin: 12px auto;
 
             }
-
+            #map{
+                width:100%;
+                height:45vh;
+                min-height: 280px;
+                max-height: 420px;
+                margin: 15px auto;
+            }
+            #mapToggleButton{
+                width:90%;
+                max-width: 350px;
+                min-height: 50px;
+                font-size: 17px;
+            }
+            input[type="text"]{
+                width:90%;
+                max-width: 350px;
+                min-height: 45px;
+                box-sizing: border-box;
+                font-size: 16px;
+            }
+            input[type="button"]{
+                width:90%;
+                max-width: 350px;
+                min-height: 48px;
+                font-size: 16px;
+            }
         }
 
     </style>
@@ -183,11 +210,15 @@
 <!--Displays the players current location-->
 <p id="locationStatus">Getting your location.</p>
 
-<!--Displays the current question text-->
-<p id="questionText"></p>
+<button id="mapToggleButton" onclick="toggleMap()" disabled>
+    Getting map ready...
+</button>
 
 <!--Displays the player's route map-->
 <div id="map"></div>
+
+<!--Displays the current question text-->
+<p id="questionText"></p>
 
 <!--Input field where the player types their answer-->
 <input type="text" id="answerText" placeholder="Enter your answer"/>
@@ -209,6 +240,26 @@
     const questionsTextElement = document.getElementById("questionText");
     const answerElement = document.getElementById("answerText");
 
+    function toggleMap() {
+
+        const mapElement = document.getElementById("map");
+        const mapButton = document.getElementById("mapToggleButton");
+
+        if (mapElement.style.display === "none" || mapElement.style.display === "") {
+
+            mapElement.style.display = "block";
+            mapButton.textContent = "Hide Map";
+
+            //Adjust the map size when it becomes visible
+            map.invalidateSize();
+        }
+        else {
+            mapElement.style.display = "none";
+            mapButton.textContent = "Show Map";
+        }
+    }
+
+    let map;
     function getPlayerLocation() {
         const locationStatus = document.getElementById("locationStatus");
 
@@ -232,12 +283,16 @@
                 localStorage.setItem("route" + sessionID, JSON.stringify(routePoints));
 
                 //Creates the OpenStreetMap layer
-                const map = L.map("map").setView([latitude, longitude],16);
+                map = L.map("map").setView([latitude, longitude],16);
 
                 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
                     maxZoom: 19,
                     attribution:"&copy, OpenStreetMap"
                 }).addTo(map);
+
+                document.getElementById("mapToggleButton").disabled = false;
+                document.getElementById("mapToggleButton").textContent = "Show Map";
+
                 routePoints.forEach(function (point, index) {
                     L.marker(point)
                         .addTo(map)

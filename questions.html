@@ -172,6 +172,9 @@
 <!--Displays the players current points-->
 <p id="playerScore">Points: 0</p>
 
+<!--Displays the players current location-->
+<p id="locationStatus">Getting your location..</p>
+
 <!--Displays the current question text-->
 <p id="questionText"></p>
 
@@ -194,6 +197,32 @@
     //Gets the HTML elements used for the question and answer
     const questionsTextElement = document.getElementById("questionText");
     const answerElement = document.getElementById("answerText");
+
+    function getPlayerLocation() {
+        const locationStatus = document.getElementById("locationStatus");
+
+        //Checks if the browser supports GPs
+        if (!navigator.geolocation) {
+            locationStatus.textContent = "GPS is not supported by browser. ";
+            return;
+        }
+        navigator.geolocation.getCurrentPosition(
+            function (position) {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+                //Displays the coords on the page
+                locationStatus.textContent =
+                    "Latitude: " + latitude.toFixed(6)+
+                    "| longitude: " + longitude.toFixed(6);
+            },
+            function (error) {
+                //Displays an error if GPS cannot be accessed
+                locationStatus.textContent ="Could not get location." + error.message;
+            }
+        );
+    }
+    //Gets the player's Location when the page loads
+    getPlayerLocation();
 
     //Gets the session ID from the URL or cookies
     const params = new URLSearchParams(window.location.search);

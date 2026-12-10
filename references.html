@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Define the character encoding to ensure text renders correctly. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Define the character encoding to ensure text renders correctly. -->
     <title>References</title>
 
 
     <style>
-
+     /* Apply a clean sans-serif font and remove default page spacing. */
         body {
             font-family:Arial,sans-serif;
             background-color:white;
@@ -15,11 +17,13 @@
             padding:30px;
         }
 
+        /* Centre the main page heading and add space below it. */
         h1{
             text-align:center;
             margin-bottom:30px;
         }
 
+        /* Arrange reference cards in a responsive grid layout. */
         .references-box{
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             display:grid;
@@ -28,6 +32,7 @@
             margin:auto;
         }
 
+        /* Add spacing and rounded corners to each reference card. */
         .reference-card{
             background-color:white;
             padding:15px;
@@ -35,6 +40,7 @@
 
         }
 
+        /* Fit each image within the card without cropping or distortion. */
         .reference-card img{
             width:100%;
             height:200px;
@@ -43,10 +49,12 @@
             border-radius:5px;
         }
 
+        /* Add spacing between the image description title and following text. */
         .reference-card h3{
             margin-bottom:8px;
         }
 
+        /* Improve readability of the source and prompt details. */
         .reference-card p{
             font-size:15px;
             line-height:1.5;
@@ -54,6 +62,7 @@
 
         }
 
+        /* Keep links consistent with the surrounding text. */
         .reference-card a{
             color:black;
         }
@@ -68,9 +77,11 @@
 
     <h1>References</h1>
 
+    <!-- Container for all image and asset reference cards. -->
     <div class="references-box">
 
         <div class="reference-card">
+            <!-- Desktop background used on the treasure-hunt list page. -->
             <img src="background-image.png" alt=""/>
             <h3>App.html background</h3>
             <p>Source: ChatGPT</p>
@@ -80,6 +91,7 @@
         </div>
 
         <div class="reference-card">
+            <!-- Mobile-specific background used on the treasure-hunt list page. -->
             <img src="background-image-mobile.png" />
             <h3>App.html mobile background</h3>
             <p>Source: ChatGPT</p>
@@ -90,6 +102,7 @@
 
         <div class="reference-card">
 
+            <!-- Icon used to indicate a correct answer or selection. -->
             <img src="correct.png" />
             <h3>Correct Image</h3>
             <p>Source: Google</p>
@@ -98,6 +111,7 @@
         </div>
 
 
+        <!-- Background used for the page where the game is tested. -->
         <div class="reference-card">
             <img src="goose-cave-backround.png" />
             <h3>Testing page background</h3>
@@ -109,6 +123,7 @@
 
         <div class="reference-card">
 
+            <!-- Earlier banner design used on the landing page. -->
             <img src="goosechase-banner.png" />
             <h3>Old landing page background</h3>
             <p>Source: ChatGPT</p>
@@ -116,6 +131,7 @@
 
         </div>
 
+        <!-- Transparent title graphic used on the landing page. -->
         <div class="reference-card">
             <img src="goosechase-title.png"/>
             <h3>Landing page title</h3>
@@ -124,6 +140,7 @@
 
         </div>
 
+        <!-- Reference image used for heuristic evaluation. -->
         <div class="reference-card">
 
             <img src="Heuristic-Evaluation.png" />
@@ -133,6 +150,7 @@
 
         </div>
 
+        <!-- Desktop jungle background used on the starting or question page. -->
         <div class="reference-card">
             <img src="jungle-background.png" />
             <h3>start.html background</h3>
@@ -142,6 +160,7 @@
 
         </div>
 
+        <!-- Mobile version of the jungle question page background. -->
         <div class="reference-card">
             <img src="jungle-image-mobile.png" />
             <h3>start.html mobile background</h3>
@@ -150,6 +169,7 @@
 
         </div>
 
+        <!-- Desktop landing page background with a clear space for the title and start button. -->
         <div class="reference-card">
             <img src="landing-page-background.png" />
             <h3>Landing page background</h3>
@@ -161,6 +181,7 @@
 
         </div>
 
+        <!-- Mobile version of the landing page background. -->
         <div class="reference-card">
             <img src="landing-page-mobile.png" />
             <h3>Landing page mobile background</h3>
@@ -170,6 +191,7 @@
 
         </div>
 
+        <!-- Desktop leaderboard background designed to leave room for scores. -->
         <div class="reference-card">
             <img src="leaderboard-image.png" />
             <h3>Leaderboard background</h3>
@@ -179,6 +201,7 @@
 
         </div>
 
+        <!-- Mobile version of the sky leaderboard background. -->
         <div class="reference-card">
             <img src="leaderboard-image-mobile.png" />
             <h3>Leaderboard background mobile image</h3>
@@ -187,6 +210,7 @@
 
         </div>
 
+        <!-- Transparent title graphic for the treasure-hunt list page. -->
         <div class="reference-card">
             <img src="list-teasure-hunts-title.png" />
             <h3>app.html title</h3>
@@ -196,6 +220,7 @@
 
         </div>
 
+        <!-- Desktop QR reader background styled as a pirate monocular view. -->
         <div class="reference-card">
 
             <img src="QR-reader-background.png" />
@@ -207,6 +232,7 @@
 
         </div>
 
+        <!-- Mobile-specific QR reader background. -->
         <div class="reference-card">
             <img src="QR-reader-mobile.png" />
 
@@ -216,6 +242,7 @@
 
         </div>
 
+        <!-- Jungle background showing a deeper stage of the treasure-hunt journey. -->
         <div class="reference-card">
 
             <img src="questions-background-image.png" />
@@ -228,6 +255,7 @@
 
         </div>
 
+        <!-- Mobile version of the deeper-jungle question page background. -->
         <div class="reference-card">
             <img src="questions-background-mobile.png" />
             <h3>questions.html mobile background</h3>
@@ -236,6 +264,7 @@
 
         </div>
 
+        <!-- Transparent title graphic for the player-name start page. -->
         <div class="reference-card">
             <img src="start-text-transparent.png" />
             <h3>start.html tittle</h3>
@@ -246,15 +275,22 @@
 
         </div>
 
+        <!-- Icon used to indicate an incorrect answer or selection. -->
         <div class="reference-card">
             <img src="wrong.png" />
             <h3>Wrong image</h3>
             <p>Source: Google</p>
             <p>Prompt: "Wrong image"</p>
-
         </div>
 
-    </div>
+        <div class="reference-card">
+            <img src="logo.png" />
+            <h3>Logo image</h3>
+            <p>Source: ChatGPT</p>
+            <p>Prompt: "Generate me a 512 X 512 logo for our web app"</p>
+
+            </div>
+        </div>
 
 
 

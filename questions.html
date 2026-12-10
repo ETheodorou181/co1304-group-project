@@ -385,7 +385,7 @@
 
                 //Gets the question number and displays it
                 const questionNumber = data.currentQuestionIndex + 1;
-                document.getElementById("questionNumber").textContent = "QUESTION " + questionNumber;
+                document.getElementById("questionNumber").textContent = "QUESTION " + questionNumber + " OF " + data.numOfQuestions;
             }
             else {
                 alert(data.errorMessages)

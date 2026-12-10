@@ -110,6 +110,7 @@
             box-shadow: 0 4px 10px black;
 
             }
+        /*Styles the map*/
         #map{
             display:none;
             width:80%;
@@ -242,6 +243,7 @@
     const questionsTextElement = document.getElementById("questionText");
     const answerElement = document.getElementById("answerText");
 
+    /* Shows or hides the map*/
     function toggleMap() {
         if (!map){
             alert("Map isn't available!");
@@ -265,7 +267,7 @@
         }
     }
 
-    let map;
+    let map; /*Stores the map*/
     function getPlayerLocation() {
         const locationStatus = document.getElementById("locationStatus");
 
@@ -281,7 +283,7 @@
 
                 let routePoints = JSON.parse(
                     localStorage.getItem("route" + sessionID) || "[]"
-                );
+                ); /*Loads previously saved locations*/
 
                 //Saves the player's current location
                 routePoints.push([latitude, longitude]);
@@ -296,6 +298,7 @@
                     attribution:"&copy, OpenStreetMap"
                 }).addTo(map);
 
+                /*Adds OpenStreetMap tiles*/
                 document.getElementById("mapToggleButton").disabled = false;
                 document.getElementById("mapToggleButton").textContent = "Show Map";
 
@@ -303,7 +306,7 @@
                     L.marker(point)
                         .addTo(map)
                         .bindPopup("Location" + (index + 1));
-                });
+                }); /*Adds a marker for every location*/
 
                 if (routePoints.length > 1) {
                     L.polyline(routePoints,{

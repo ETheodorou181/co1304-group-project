@@ -255,7 +255,7 @@
 <input type="button" value="Submit" onclick="submitAnswer()" />
 
 <!--Button used to skip current question-->
-<input type="button" value="Skip" onclick="skipQuestion()" />
+<input type="button" id="skipButton" value="Skip" onclick="skipQuestion()" style="display:none;"/>
 
 <!--Opens the QR reader page-->
 <button onclick="window.location.href='reader.html'">
@@ -267,6 +267,7 @@
     //Gets the HTML elements used for the question and answer
     const questionsTextElement = document.getElementById("questionText");
     const answerAreaElement = document.getElementById("answerArea");
+    const skipButton = document.getElementById("skipButton");
 
     let currentQuestionType;
     function displayAnswerInput(questionType) {
@@ -354,6 +355,8 @@
         //Checks if the browser supports GPs
         if (!navigator.geolocation) {
             locationStatus.textContent = "GPS is not supported by browser. ";
+            locationButton.disabled = false;
+            locationButton.textContent = "Try again. ";
             return;
         }
         navigator.geolocation.getCurrentPosition(
@@ -369,14 +372,18 @@
                         if (data.status === "OK") {
                             console.log("Location sent successfully." ,data.message);
                             locationButton.textContent = "Location shared";
-                            locationStatus.textContent = "";
-
+                            locationStatus.textContent = ""
+                            locationButton.disabled = false;
                         }else{
                             console.log("Location error", data.errorMessages);
+                            locationButton.disabled = false;
+                            locationButton.textContent = "Try again.";
                         }
                     })
                     .catch(error => {
                         console.log("Could not send location", error);
+                        locationButton.disabled = false;
+                        locationButton.textContent = "Try again.";
                     });
 
                 let routePoints = JSON.parse(
@@ -498,8 +505,10 @@
             //Displays the question if the request was successful
             if (data.status === "OK"){
 
+                skipButton.style.display = data.canBeSkipped ? "block" : "none";
                 //Gets and displays the question text
                 const questionText = data.questionText;
+
                 questionsTextElement.innerHTML = questionText;
 
                 displayAnswerInput(data.questionType);
@@ -621,7 +630,6 @@
             });
         }
         //calls the function that sends the player's location when the page loads.
-    getPlayerLocation();
 
 </script>
 </body>

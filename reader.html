@@ -271,17 +271,19 @@
             console.error(e);
         });
         scanner.addListener('scan',function (content) {
+
             scannedContent = content;
 
-            const useAnswerButton = document.getElementById("useAnswerButton");
+            const useAnswerButton = document.getElementById("useScannedAnswer");
 
-            if (!content.startsWith("https://") && !content.startsWith("https://")) {
+            if (!content.startsWith("https://") && !content.startsWith("http://")) {
                 useAnswerButton.style.display = "block";
             }else{
                 useAnswerButton.style.display = "none";
             }
 
             if (content.startsWith("https://") || content.startsWith("http://")) {
+
                 const link = document.createElement("a");
                 link.href = content;
                 link.textContent = content;
@@ -290,6 +292,7 @@
 
                 contentElement.innerHTML = "";
                 contentElement.appendChild(link);
+
             } else {
                 contentElement.textContent = content;
             }
@@ -320,7 +323,7 @@
     }
     function useScannedAnswer() {
         sessionStorage.setItem("scannedAnswer", scannedContent);
-        winndow.history.back();
+        window.history.back();
     }
     //Function that returns to the previous page
     function goBack() {

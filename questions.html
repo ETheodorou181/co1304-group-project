@@ -318,16 +318,23 @@
         }
     }
     function applyScannedAnswer(){
+
         const scannedAnswer = sessionStorage.getItem("scannedAnswer");
 
         if (scannedAnswer === null) {
             return;
         }
+        if (!currentQuestionType) {
+            return;
+        }
         if (currentQuestionType === "BOOLEAN" || currentQuestionType === "MCQ") {
 
             const options = document.querySelectorAll('input[name="answerChoice"]');
-            let answerFound = false;
 
+            if (options.length === 0){
+                return;
+            }
+            let answerFound = false;
             options.forEach(function(option) {
                 if (option.value.toLowerCase() === scannedAnswer.trim().toLowerCase()) {
                     option.checked = true;
@@ -340,9 +347,10 @@
         }else{
             const answerInput =document.getElementById("answerText");
 
-            if (answerInput) {
-                answerInput.value = scannedAnswer;
+            if (!answerInput) {
+                return;
             }
+            answerInput.value = scannedAnswer;
         }
 
         sessionStorage.removeItem("scannedAnswer");

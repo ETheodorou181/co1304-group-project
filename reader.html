@@ -204,6 +204,7 @@
 <!--Displays the content read from the QR code-->
 <div id="content"></div>
 
+<button id="useScannedAnswer" class="button" onclick="useScannedAnswer()" style="display: none;">Use scanned answer</button>
 
 <script>
 
@@ -216,9 +217,11 @@
     //Creates the scanner variable
     var scanner = null
 
-
+    let scannedContent = "";
     //Function that starts the QR code scanner
     function startScanner() {
+
+        const contentElement = document.getElementById("content");
 
         //Sets the scanner options
         var opts = {
@@ -267,21 +270,33 @@
             //Displays camera errors in the browser
             console.error(e);
         });
+        scanner.addListener('scan',function (content) {
 
-        const contentElement = document.getElementById("content");
+            scannedContent = content;
 
-        if (content.startsWith("https://") || content.startsWith("http://")) {
-            const link = document.createElement("a");
-            link.href = content;
-            link.textContent = content;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
+            const useAnswerButton = document.getElementById("useScannedAnswer");
 
-            contentElement.innerHTML = "";
-            contentElement.appendChild(link);
-        }else{
-            contentElement.textContent = content;
-        }
+            if (!content.startsWith("https://") && !content.startsWith("http://")) {
+                useAnswerButton.style.display = "block";
+            }else{
+                useAnswerButton.style.display = "none";
+            }
+
+            if (content.startsWith("https://") || content.startsWith("http://")) {
+
+                const link = document.createElement("a");
+                link.href = content;
+                link.textContent = content;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                contentElement.innerHTML = "";
+                contentElement.appendChild(link);
+
+            } else {
+                contentElement.textContent = content;
+            }
+        });
 
 
 
@@ -303,10 +318,13 @@
 
     //Function that copies the scanned content
     function copyAnswer() {
-        const text = document.getElementById("content").innerHTML;
+        const text = document.getElementById("content").textContent;
         navigator.clipboard.writeText(text);
     }
-
+    function useScannedAnswer() {
+        sessionStorage.setItem("scannedAnswer", scannedContent);
+        window.history.back();
+    }
     //Function that returns to the previous page
     function goBack() {
         window.history.back();

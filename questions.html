@@ -317,6 +317,47 @@
             `;
         }
     }
+    function applyScannedAnswer(){
+
+        const scannedAnswer = sessionStorage.getItem("scannedAnswer");
+
+        if (scannedAnswer === null) {
+            return;
+        }
+        if (!currentQuestionType) {
+            return;
+        }
+        if (currentQuestionType === "BOOLEAN" || currentQuestionType === "MCQ") {
+
+            const options = document.querySelectorAll('input[name="answerChoice"]');
+
+            if (options.length === 0){
+                return;
+            }
+            let answerFound = false;
+            options.forEach(function(option) {
+                if (option.value.toLowerCase() === scannedAnswer.trim().toLowerCase()) {
+                    option.checked = true;
+                    answerFound = true;
+                }
+            });
+            if (!answerFound) {
+                alert("The scanned answer does not match any of the available scanned answers.");
+            }
+        }else{
+            const answerInput =document.getElementById("answerText");
+
+            if (!answerInput) {
+                return;
+            }
+            answerInput.value = scannedAnswer;
+        }
+
+        sessionStorage.removeItem("scannedAnswer");
+    }
+    window.addEventListener("pageshow", function(){
+        applyScannedAnswer();
+    });
     /* Shows or hides the map*/
     function toggleMap() {
         if (!map){
@@ -512,6 +553,7 @@
                 questionsTextElement.innerHTML = questionText;
 
                 displayAnswerInput(data.questionType);
+                applyScannedAnswer();
                 //Gets the question number and displays it
                 const questionNumber = data.currentQuestionIndex + 1;
                 document.getElementById("questionNumber").textContent = "QUESTION " + questionNumber + " OF " + data.numOfQuestions;
